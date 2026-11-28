@@ -238,9 +238,10 @@
         "Create Static Methods",
         "Use the Self Keyword",
         "Implement Single Inheritance",
-        "Implement Multilevel Inheritance"
+        "Implement Multilevel Inheritance",
+        "Override a Parent Method"
     ],
-    "completed_commits": 203,
+    "completed_commits": 204,
     "last_commit": "",
-    "project_progress": 238
+    "project_progress": 239
 }
