@@ -237,9 +237,10 @@
         "Create Class Methods",
         "Create Static Methods",
         "Use the Self Keyword",
-        "Implement Single Inheritance"
+        "Implement Single Inheritance",
+        "Implement Multilevel Inheritance"
     ],
-    "completed_commits": 202,
+    "completed_commits": 203,
     "last_commit": "",
-    "project_progress": 237
+    "project_progress": 238
 }
