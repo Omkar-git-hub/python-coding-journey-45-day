@@ -1,5 +1,5 @@
 {
-    "current_day": 56,
+    "current_day": 57,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -236,9 +236,10 @@
         "Create Instance Methods",
         "Create Class Methods",
         "Create Static Methods",
-        "Use the Self Keyword"
+        "Use the Self Keyword",
+        "Implement Single Inheritance"
     ],
     "completed_commits": 202,
     "last_commit": "",
-    "project_progress": 236
+    "project_progress": 237
 }
