@@ -239,9 +239,10 @@
         "Use the Self Keyword",
         "Implement Single Inheritance",
         "Implement Multilevel Inheritance",
-        "Override a Parent Method"
+        "Override a Parent Method",
+        "Use the Super Function"
     ],
-    "completed_commits": 204,
+    "completed_commits": 205,
     "last_commit": "",
-    "project_progress": 239
+    "project_progress": 240
 }
