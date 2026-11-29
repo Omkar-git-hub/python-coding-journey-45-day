@@ -242,9 +242,10 @@
         "Override a Parent Method",
         "Use the Super Function",
         "Implement Encapsulation",
-        "Create a Property"
+        "Create a Property",
+        "Use Getter Method"
     ],
-    "completed_commits": 206,
+    "completed_commits": 207,
     "last_commit": "",
-    "project_progress": 242
+    "project_progress": 243
 }
