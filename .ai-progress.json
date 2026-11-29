@@ -241,9 +241,10 @@
         "Implement Multilevel Inheritance",
         "Override a Parent Method",
         "Use the Super Function",
-        "Implement Encapsulation"
+        "Implement Encapsulation",
+        "Create a Property"
     ],
-    "completed_commits": 205,
+    "completed_commits": 206,
     "last_commit": "",
-    "project_progress": 241
+    "project_progress": 242
 }
