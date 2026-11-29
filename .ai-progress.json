@@ -1,5 +1,5 @@
 {
-    "current_day": 57,
+    "current_day": 58,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -240,9 +240,10 @@
         "Implement Single Inheritance",
         "Implement Multilevel Inheritance",
         "Override a Parent Method",
-        "Use the Super Function"
+        "Use the Super Function",
+        "Implement Encapsulation"
     ],
     "completed_commits": 205,
     "last_commit": "",
-    "project_progress": 240
+    "project_progress": 241
 }
