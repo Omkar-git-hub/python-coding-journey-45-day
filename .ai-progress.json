@@ -244,9 +244,10 @@
         "Implement Encapsulation",
         "Create a Property",
         "Use Getter Method",
-        "Use Setter Method"
+        "Use Setter Method",
+        "Implement Polymorphism"
     ],
-    "completed_commits": 208,
+    "completed_commits": 209,
     "last_commit": "",
-    "project_progress": 244
+    "project_progress": 245
 }
