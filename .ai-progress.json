@@ -243,9 +243,10 @@
         "Use the Super Function",
         "Implement Encapsulation",
         "Create a Property",
-        "Use Getter Method"
+        "Use Getter Method",
+        "Use Setter Method"
     ],
-    "completed_commits": 207,
+    "completed_commits": 208,
     "last_commit": "",
-    "project_progress": 243
+    "project_progress": 244
 }
