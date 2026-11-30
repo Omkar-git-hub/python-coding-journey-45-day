@@ -251,9 +251,10 @@
         "Use Dunder Methods",
         "Implement String Representation",
         "Create a Simple Calculator Class",
-        "Create a Student Management Class"
+        "Create a Student Management Class",
+        "Create a Bank Account Class"
     ],
-    "completed_commits": 213,
+    "completed_commits": 214,
     "last_commit": "",
-    "project_progress": 251
+    "project_progress": 252
 }
