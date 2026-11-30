@@ -252,9 +252,10 @@
         "Implement String Representation",
         "Create a Simple Calculator Class",
         "Create a Student Management Class",
-        "Create a Bank Account Class"
+        "Create a Bank Account Class",
+        "Store Object Data in a List"
     ],
-    "completed_commits": 214,
+    "completed_commits": 215,
     "last_commit": "",
-    "project_progress": 252
+    "project_progress": 253
 }
