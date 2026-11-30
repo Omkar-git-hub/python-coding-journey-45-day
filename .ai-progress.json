@@ -254,9 +254,10 @@
         "Create a Student Management Class",
         "Create a Bank Account Class",
         "Store Object Data in a List",
-        "Search Objects by Attribute"
+        "Search Objects by Attribute",
+        "Display Object Details"
     ],
-    "completed_commits": 216,
+    "completed_commits": 217,
     "last_commit": "",
-    "project_progress": 254
+    "project_progress": 255
 }
