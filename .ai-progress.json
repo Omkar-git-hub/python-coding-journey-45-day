@@ -246,9 +246,10 @@
         "Use Getter Method",
         "Use Setter Method",
         "Implement Polymorphism",
-        "Create an Abstract Class"
+        "Create an Abstract Class",
+        "Implement an Abstract Method"
     ],
-    "completed_commits": 209,
+    "completed_commits": 210,
     "last_commit": "",
-    "project_progress": 246
+    "project_progress": 247
 }
