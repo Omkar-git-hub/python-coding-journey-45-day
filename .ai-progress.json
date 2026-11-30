@@ -1,5 +1,5 @@
 {
-    "current_day": 58,
+    "current_day": 59,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -245,9 +245,10 @@
         "Create a Property",
         "Use Getter Method",
         "Use Setter Method",
-        "Implement Polymorphism"
+        "Implement Polymorphism",
+        "Create an Abstract Class"
     ],
     "completed_commits": 209,
     "last_commit": "",
-    "project_progress": 245
+    "project_progress": 246
 }
