@@ -247,9 +247,10 @@
         "Use Setter Method",
         "Implement Polymorphism",
         "Create an Abstract Class",
-        "Implement an Abstract Method"
+        "Implement an Abstract Method",
+        "Use Dunder Methods"
     ],
-    "completed_commits": 210,
+    "completed_commits": 211,
     "last_commit": "",
-    "project_progress": 247
+    "project_progress": 248
 }
