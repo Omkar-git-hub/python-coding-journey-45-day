@@ -250,9 +250,10 @@
         "Implement an Abstract Method",
         "Use Dunder Methods",
         "Implement String Representation",
-        "Create a Simple Calculator Class"
+        "Create a Simple Calculator Class",
+        "Create a Student Management Class"
     ],
-    "completed_commits": 212,
+    "completed_commits": 213,
     "last_commit": "",
-    "project_progress": 250
+    "project_progress": 251
 }
