@@ -248,9 +248,10 @@
         "Implement Polymorphism",
         "Create an Abstract Class",
         "Implement an Abstract Method",
-        "Use Dunder Methods"
+        "Use Dunder Methods",
+        "Implement String Representation"
     ],
-    "completed_commits": 211,
+    "completed_commits": 212,
     "last_commit": "",
-    "project_progress": 248
+    "project_progress": 249
 }
