@@ -253,9 +253,10 @@
         "Create a Simple Calculator Class",
         "Create a Student Management Class",
         "Create a Bank Account Class",
-        "Store Object Data in a List"
+        "Store Object Data in a List",
+        "Search Objects by Attribute"
     ],
-    "completed_commits": 215,
+    "completed_commits": 216,
     "last_commit": "",
-    "project_progress": 253
+    "project_progress": 254
 }
