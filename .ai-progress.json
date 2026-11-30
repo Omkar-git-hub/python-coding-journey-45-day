@@ -1,5 +1,5 @@
 {
-    "current_day": 56,
+    "current_day": 58,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -236,9 +236,18 @@
         "Create Instance Methods",
         "Create Class Methods",
         "Create Static Methods",
-        "Use the Self Keyword"
+        "Use the Self Keyword",
+        "Implement Single Inheritance",
+        "Implement Multilevel Inheritance",
+        "Override a Parent Method",
+        "Use the Super Function",
+        "Implement Encapsulation",
+        "Create a Property",
+        "Use Getter Method",
+        "Use Setter Method",
+        "Implement Polymorphism"
     ],
-    "completed_commits": 202,
+    "completed_commits": 209,
     "last_commit": "",
-    "project_progress": 236
+    "project_progress": 245
 }
