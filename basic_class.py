@@ -1,47 +1,39 @@
 class BasicClass:
     """
-    A simple class demonstrating the use of the `self` keyword.
-    It stores a name and an age, and provides methods to set and retrieve these attributes.
+    A simple class to demonstrate basic class structure.
     """
 
-    def __init__(self, name: str = "", age: int = 0) -> None:
+    def __init__(self, name: str, value: int):
         """
-        Initialize a new instance of BasicClass.
+        Initialize the BasicClass with a name and a numeric value.
 
         :param name: The name associated with the instance.
-        :param age: The age associated with the instance.
+        :param value: An integer value associated with the instance.
         """
         self.name = name
-        self.age = age
+        self.value = value
 
-    def set_details(self, name: str, age: int) -> None:
+    def increment(self, amount: int = 1) -> None:
         """
-        Set the name and age for the instance.
+        Increment the stored value by a specified amount.
 
-        :param name: The new name.
-        :param age: The new age.
+        :param amount: The amount to increment the value by (default is 1).
         """
-        self.name = name
-        self.age = age
-
-    def get_details(self) -> str:
-        """
-        Retrieve a formatted string containing the instance's details.
-
-        :return: A string in the format "<name> is <age> years old".
-        """
-        return f"{self.name} is {self.age} years old"
-
-    def increment_age(self, years: int = 1) -> None:
-        """
-        Increment the stored age by a given number of years.
-
-        :param years: Number of years to add to the current age (default is 1).
-        """
-        self.age += years
+        self.value += amount
 
     def __repr__(self) -> str:
         """
-        Official string representation of the object.
+        Official string representation of the object, useful for debugging.
+        Returns a string that could be used to recreate the object.
+
+        :return: A string representation of the BasicClass instance.
         """
-        return f"BasicClass(name={self.name!r}, age={self.age!r})"
+        return f"{self.__class__.__name__}(name={self.name!r}, value={self.value!r})"
+
+    def __str__(self) -> str:
+        """
+        Informal string representation of the object, suitable for end users.
+
+        :return: A user-friendly string describing the instance.
+        """
+        return f"{self.name} has a value of {self.value}"

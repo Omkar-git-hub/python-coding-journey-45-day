@@ -1,5 +1,5 @@
 {
-    "current_day": 58,
+    "current_day": 60,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -245,9 +245,19 @@
         "Create a Property",
         "Use Getter Method",
         "Use Setter Method",
-        "Implement Polymorphism"
+        "Implement Polymorphism",
+        "Create an Abstract Class",
+        "Implement an Abstract Method",
+        "Use Dunder Methods",
+        "Implement String Representation",
+        "Create a Simple Calculator Class",
+        "Create a Student Management Class",
+        "Create a Bank Account Class",
+        "Store Object Data in a List",
+        "Search Objects by Attribute",
+        "Display Object Details"
     ],
-    "completed_commits": 209,
+    "completed_commits": 217,
     "last_commit": "",
-    "project_progress": 245
+    "project_progress": 255
 }
