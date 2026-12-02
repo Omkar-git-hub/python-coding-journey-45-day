@@ -256,9 +256,10 @@
         "Store Object Data in a List",
         "Search Objects by Attribute",
         "Display Object Details",
-        "Check Number Using Lambda"
+        "Check Number Using Lambda",
+        "Find Square Using Lambda"
     ],
-    "completed_commits": 217,
+    "completed_commits": 218,
     "last_commit": "",
-    "project_progress": 256
+    "project_progress": 257
 }
