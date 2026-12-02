@@ -258,9 +258,10 @@
         "Display Object Details",
         "Check Number Using Lambda",
         "Find Square Using Lambda",
-        "Find Maximum Using Lambda"
+        "Find Maximum Using Lambda",
+        "Sort Numbers Using Lambda"
     ],
-    "completed_commits": 219,
+    "completed_commits": 220,
     "last_commit": "",
-    "project_progress": 258
+    "project_progress": 259
 }
