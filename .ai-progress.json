@@ -1,5 +1,5 @@
 {
-    "current_day": 60,
+    "current_day": 61,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -255,9 +255,10 @@
         "Create a Bank Account Class",
         "Store Object Data in a List",
         "Search Objects by Attribute",
-        "Display Object Details"
+        "Display Object Details",
+        "Check Number Using Lambda"
     ],
     "completed_commits": 217,
     "last_commit": "",
-    "project_progress": 255
+    "project_progress": 256
 }
