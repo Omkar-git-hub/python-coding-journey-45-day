@@ -1,5 +1,5 @@
 {
-    "current_day": 61,
+    "current_day": 62,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -259,9 +259,10 @@
         "Check Number Using Lambda",
         "Find Square Using Lambda",
         "Find Maximum Using Lambda",
-        "Sort Numbers Using Lambda"
+        "Sort Numbers Using Lambda",
+        "Create a List of Names"
     ],
     "completed_commits": 220,
     "last_commit": "",
-    "project_progress": 259
+    "project_progress": 260
 }
