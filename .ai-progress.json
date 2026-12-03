@@ -261,9 +261,10 @@
         "Find Maximum Using Lambda",
         "Sort Numbers Using Lambda",
         "Create a List of Names",
-        "Filter Names by Length"
+        "Filter Names by Length",
+        "Convert Names to Uppercase"
     ],
-    "completed_commits": 221,
+    "completed_commits": 222,
     "last_commit": "",
-    "project_progress": 261
+    "project_progress": 262
 }

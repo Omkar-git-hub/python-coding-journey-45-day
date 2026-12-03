@@ -1,31 +1,28 @@
-"""
-Convert a given string to uppercase.
-
-This module provides a single function, `convert_to_uppercase`, which takes a string
-as input and returns a new string with all characters converted to uppercase.
-"""
-
-def convert_to_uppercase(text: str) -> str:
+def convert_to_uppercase(names):
     """
-    Convert the provided string to uppercase.
+    Convert a list of names to uppercase.
 
     Parameters
     ----------
-    text : str
-        The string to convert.
+    names : list of str
+        List containing names to be converted.
 
     Returns
     -------
-    str
-        The uppercase version of the input string.
+    list of str
+        List of names converted to uppercase.
 
-    Examples
-    --------
-    >>> convert_to_uppercase('hello')
-    'HELLO'
-    >>> convert_to_uppercase('Python 3.8')
-    'PYTHON 3.8'
+    Raises
+    ------
+    TypeError
+        If the input is not a list or contains non-string elements.
     """
-    if not isinstance(text, str):
-        raise TypeError("Input must be a string")
-    return text.upper()
+    if not isinstance(names, list):
+        raise TypeError("Input must be a list of strings")
+
+    # Ensure all elements are strings
+    for name in names:
+        if not isinstance(name, str):
+            raise TypeError("All elements in the list must be strings")
+
+    return [name.upper() for name in names]
