@@ -262,9 +262,10 @@
         "Sort Numbers Using Lambda",
         "Create a List of Names",
         "Filter Names by Length",
-        "Convert Names to Uppercase"
+        "Convert Names to Uppercase",
+        "Sort Names Alphabetically"
     ],
-    "completed_commits": 222,
+    "completed_commits": 223,
     "last_commit": "",
-    "project_progress": 262
+    "project_progress": 263
 }
