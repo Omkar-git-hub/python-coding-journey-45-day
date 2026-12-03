@@ -260,9 +260,10 @@
         "Find Square Using Lambda",
         "Find Maximum Using Lambda",
         "Sort Numbers Using Lambda",
-        "Create a List of Names"
+        "Create a List of Names",
+        "Filter Names by Length"
     ],
-    "completed_commits": 220,
+    "completed_commits": 221,
     "last_commit": "",
-    "project_progress": 260
+    "project_progress": 261
 }
