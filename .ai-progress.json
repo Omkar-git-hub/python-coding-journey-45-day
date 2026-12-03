@@ -263,9 +263,10 @@
         "Create a List of Names",
         "Filter Names by Length",
         "Convert Names to Uppercase",
-        "Sort Names Alphabetically"
+        "Sort Names Alphabetically",
+        "Find Longest Name"
     ],
-    "completed_commits": 223,
+    "completed_commits": 224,
     "last_commit": "",
-    "project_progress": 263
+    "project_progress": 264
 }
