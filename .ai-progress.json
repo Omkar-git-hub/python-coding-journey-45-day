@@ -1,5 +1,5 @@
 {
-    "current_day": 62,
+    "current_day": 63,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -264,9 +264,10 @@
         "Filter Names by Length",
         "Convert Names to Uppercase",
         "Sort Names Alphabetically",
-        "Find Longest Name"
+        "Find Longest Name",
+        "Create a Dictionary of Students"
     ],
     "completed_commits": 224,
     "last_commit": "",
-    "project_progress": 264
+    "project_progress": 265
 }
