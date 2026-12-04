@@ -266,9 +266,10 @@
         "Sort Names Alphabetically",
         "Find Longest Name",
         "Create a Dictionary of Students",
-        "Add Student Details"
+        "Add Student Details",
+        "Update Student Marks"
     ],
-    "completed_commits": 225,
+    "completed_commits": 226,
     "last_commit": "",
-    "project_progress": 266
+    "project_progress": 267
 }
