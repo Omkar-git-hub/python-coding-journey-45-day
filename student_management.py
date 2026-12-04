@@ -1,194 +1,126 @@
-<code>
 """
 Student Management Module
 
-This module provides two classes:
-
-1. :class:`Student` – Represents an individual student with a name, age, and a list of grades.
-2. :class:`StudentManagement` – Manages a collection of :class:`Student` objects, providing
-   methods to add, remove, retrieve, and analyze students.
-
-The implementation follows the style of the existing project:
-* Simple, self‑contained classes.
-* No external dependencies.
-* Clear docstrings and type hints.
-* Basic error handling for common misuse.
+This module provides simple functions to manage student details
+using a dictionary where the key is the student's name and the
+value is a dictionary containing the student's attributes.
 """
 
 from __future__ import annotations
-
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, Any, List
 
 
-@dataclass
-class Student:
+def create_student(name: str, age: int, grade: str) -> Dict[str, Any]:
     """
-    Represents a student with a name, age, and a list of grades.
+    Create a student record.
 
-    Attributes
+    Parameters
     ----------
     name : str
         The student's name.
     age : int
         The student's age.
-    grades : List[float]
-        A list of numeric grades. Defaults to an empty list.
+    grade : str
+        The student's grade.
+
+    Returns
+    -------
+    dict
+        A dictionary representing the student.
     """
-    name: str
-    age: int
-    grades: List[float] = field(default_factory=list)
-
-    def add_grade(self, grade: float) -> None:
-        """
-        Add a grade to the student's record.
-
-        Parameters
-        ----------
-        grade : float
-            The grade to add. Must be between 0 and 100 inclusive.
-
-        Raises
-        ------
-        ValueError
-            If the grade is outside the valid range.
-        """
-        if not 0 <= grade <= 100:
-            raise ValueError("Grade must be between 0 and 100.")
-        self.grades.append(grade)
-
-    def average_grade(self) -> float:
-        """
-        Calculate the average of the student's grades.
-
-        Returns
-        -------
-        float
-            The average grade, or 0.0 if the student has no grades.
-        """
-        if not self.grades:
-            return 0.0
-        return sum(self.grades) / len(self.grades)
-
-    def is_pass(self, threshold: float = 60.0) -> bool:
-        """
-        Determine if the student has passed based on the average grade.
-
-        Parameters
-        ----------
-        threshold : float, optional
-            The minimum average required to pass. Defaults to 60.0.
-
-        Returns
-        -------
-        bool
-            ``True`` if the average grade is greater than or equal to the threshold.
-        """
-        return self.average_grade() >= threshold
-
-    def __repr__(self) -> str:
-        return (
-            f"Student(name={self.name!r}, age={self.age}, "
-            f"grades={self.grades!r})"
-        )
+    return {"name": name, "age": age, "grade": grade}
 
 
-class StudentManagement:
+def add_student_details(
+    students: Dict[str, Dict[str, Any]],
+    student: Dict[str, Any],
+) -> Dict[str, Dict[str, Any]]:
     """
-    Manages a collection of :class:`Student` objects.
+    Add a student to the students dictionary.
 
-    The collection is stored in a dictionary keyed by student name.
+    Parameters
+    ----------
+    students : dict
+        The dictionary of existing students.
+    student : dict
+        The student record to add. Must contain a 'name' key.
+
+    Returns
+    -------
+    dict
+        The updated students dictionary.
+
+    Raises
+    ------
+    ValueError
+        If a student with the same name already exists.
+    KeyError
+        If the student record does not contain a 'name' key.
     """
+    if "name" not in student:
+        raise KeyError("Student record must contain a 'name' key.")
+    name = student["name"]
+    if name in students:
+        raise ValueError(f"Student '{name}' already exists.")
+    students[name] = student
+    return students
 
-    def __init__(self) -> None:
-        self._students: Dict[str, Student] = {}
 
-    def add_student(self, student: Student) -> None:
-        """
-        Add a new student to the collection.
+def get_student_details(
+    students: Dict[str, Dict[str, Any]], name: str
+) -> Dict[str, Any] | None:
+    """
+    Retrieve a student's details by name.
 
-        Parameters
-        ----------
-        student : Student
-            The student to add.
+    Parameters
+    ----------
+    students : dict
+        The dictionary of existing students.
+    name : str
+        The name of the student to retrieve.
 
-        Raises
-        ------
-        ValueError
-            If a student with the same name already exists.
-        """
-        if student.name in self._students:
-            raise ValueError(f"Student '{student.name}' already exists.")
-        self._students[student.name] = student
+    Returns
+    -------
+    dict or None
+        The student's record if found, otherwise None.
+    """
+    return students.get(name)
 
-    def remove_student(self, name: str) -> None:
-        """
-        Remove a student by name.
 
-        Parameters
-        ----------
-        name : str
-            The name of the student to remove.
+def remove_student_details(
+    students: Dict[str, Dict[str, Any]], name: str
+) -> Dict[str, Dict[str, Any]]:
+    """
+    Remove a student from the dictionary.
 
-        Raises
-        ------
-        KeyError
-            If no student with the given name exists.
-        """
-        try:
-            del self._students[name]
-        except KeyError as exc:
-            raise KeyError(f"Student '{name}' not found.") from exc
+    Parameters
+    ----------
+    students : dict
+        The dictionary of existing students.
+    name : str
+        The name of the student to remove.
 
-    def get_student(self, name: str) -> Optional[Student]:
-        """
-        Retrieve a student by name.
+    Returns
+    -------
+    dict
+        The updated students dictionary.
+    """
+    students.pop(name, None)
+    return students
 
-        Parameters
-        ----------
-        name : str
-            The name of the student to retrieve.
 
-        Returns
-        -------
-        Optional[Student]
-            The :class:`Student` instance, or ``None`` if not found.
-        """
-        return self._students.get(name)
+def list_students(students: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Return a list of all student records.
 
-    def list_students(self) -> List[Student]:
-        """
-        Return a list of all students in the collection.
+    Parameters
+    ----------
+    students : dict
+        The dictionary of existing students.
 
-        Returns
-        -------
-        List[Student]
-            A list of :class:`Student` objects.
-        """
-        return list(self._students.values())
-
-    def find_top_student(self, threshold: float = 60.0) -> Optional[Student]:
-        """
-        Find the student with the highest average grade who has passed.
-
-        Parameters
-        ----------
-        threshold : float, optional
-            The minimum average required to consider a student as passed.
-            Defaults to 60.0.
-
-        Returns
-        -------
-        Optional[Student]
-            The top student, or ``None`` if no student has passed.
-        """
-        passed_students = [
-            s for s in self._students.values() if s.is_pass(threshold)
-        ]
-        if not passed_students:
-            return None
-        return max(passed_students, key=lambda s: s.average_grade())
-
-    def __repr__(self) -> str:
-        return f"StudentManagement(students={list(self._students.keys())!r})"
-</code>
+    Returns
+    -------
+    list
+        A list of student records.
+    """
+    return list(students.values())

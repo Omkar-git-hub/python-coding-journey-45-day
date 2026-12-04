@@ -265,9 +265,10 @@
         "Convert Names to Uppercase",
         "Sort Names Alphabetically",
         "Find Longest Name",
-        "Create a Dictionary of Students"
+        "Create a Dictionary of Students",
+        "Add Student Details"
     ],
-    "completed_commits": 224,
+    "completed_commits": 225,
     "last_commit": "",
-    "project_progress": 265
+    "project_progress": 266
 }
