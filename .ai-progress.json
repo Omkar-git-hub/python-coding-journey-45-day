@@ -269,9 +269,10 @@
         "Add Student Details",
         "Update Student Marks",
         "Display Student Details",
-        "Find Total Marks"
+        "Find Total Marks",
+        "Calculate Percentage"
     ],
-    "completed_commits": 227,
+    "completed_commits": 228,
     "last_commit": "",
-    "project_progress": 269
+    "project_progress": 270
 }
