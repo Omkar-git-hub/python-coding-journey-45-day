@@ -272,9 +272,10 @@
         "Find Total Marks",
         "Calculate Percentage",
         "Find Highest Marks",
-        "Find Lowest Marks"
+        "Find Lowest Marks",
+        "Check Student Result"
     ],
-    "completed_commits": 230,
+    "completed_commits": 231,
     "last_commit": "",
-    "project_progress": 272
+    "project_progress": 273
 }
