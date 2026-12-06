@@ -1,5 +1,5 @@
 {
-    "current_day": 64,
+    "current_day": 65,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -273,9 +273,10 @@
         "Calculate Percentage",
         "Find Highest Marks",
         "Find Lowest Marks",
-        "Check Student Result"
+        "Check Student Result",
+        "Generate Random Number"
     ],
     "completed_commits": 231,
     "last_commit": "",
-    "project_progress": 273
+    "project_progress": 274
 }
