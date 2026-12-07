@@ -1,21 +1,16 @@
-def print_age(age: int) -> None:
+import datetime
+
+def calculate_age(birth_year: int) -> int:
     """
-    Print whether the given age corresponds to an adult or a minor.
+    Calculate the age based on the current year and the provided birth year.
 
-    An adult is defined as a person whose age is 18 years or older.
-    A minor is anyone younger than 18.
+    Parameters:
+    birth_year (int): The year of birth.
 
-    Parameters
-    ----------
-    age : int
-        The age to evaluate.
-
-    Returns
-    -------
-    None
-        The function prints "Adult" if age >= 18, otherwise prints "Minor".
+    Returns:
+    int: The calculated age.
     """
-    if age >= 18:
-        print("Adult")
-    else:
-        print("Minor")
+    if not isinstance(birth_year, int):
+        raise TypeError("birth_year must be an integer")
+    current_year = datetime.datetime.now().year
+    return current_year - birth_year
