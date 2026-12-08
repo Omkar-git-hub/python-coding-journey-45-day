@@ -283,9 +283,10 @@
         "Display Current Year",
         "Calculate Age From Birth Year",
         "Format Date and Time",
-        "Create a Countdown"
+        "Create a Countdown",
+        "Print Multiplication Tables"
     ],
-    "completed_commits": 238,
+    "completed_commits": 239,
     "last_commit": "",
-    "project_progress": 283
+    "project_progress": 284
 }
