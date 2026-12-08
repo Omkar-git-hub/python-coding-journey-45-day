@@ -285,9 +285,10 @@
         "Format Date and Time",
         "Create a Countdown",
         "Print Multiplication Tables",
-        "Create a Number Guessing Game"
+        "Create a Number Guessing Game",
+        "Generate a Random OTP"
     ],
-    "completed_commits": 240,
+    "completed_commits": 241,
     "last_commit": "",
-    "project_progress": 285
+    "project_progress": 286
 }
