@@ -1,5 +1,5 @@
 {
-    "current_day": 66,
+    "current_day": 67,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -282,9 +282,10 @@
         "Get Current Time",
         "Display Current Year",
         "Calculate Age From Birth Year",
-        "Format Date and Time"
+        "Format Date and Time",
+        "Create a Countdown"
     ],
     "completed_commits": 238,
     "last_commit": "",
-    "project_progress": 282
+    "project_progress": 283
 }
