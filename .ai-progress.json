@@ -284,9 +284,10 @@
         "Calculate Age From Birth Year",
         "Format Date and Time",
         "Create a Countdown",
-        "Print Multiplication Tables"
+        "Print Multiplication Tables",
+        "Create a Number Guessing Game"
     ],
-    "completed_commits": 239,
+    "completed_commits": 240,
     "last_commit": "",
-    "project_progress": 284
+    "project_progress": 285
 }
