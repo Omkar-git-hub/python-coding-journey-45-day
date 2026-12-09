@@ -287,9 +287,10 @@
         "Print Multiplication Tables",
         "Create a Number Guessing Game",
         "Generate a Random OTP",
-        "Create a Simple Calculator"
+        "Create a Simple Calculator",
+        "Add Calculator Menu"
     ],
-    "completed_commits": 241,
+    "completed_commits": 242,
     "last_commit": "",
-    "project_progress": 287
+    "project_progress": 288
 }
