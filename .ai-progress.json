@@ -290,9 +290,10 @@
         "Create a Simple Calculator",
         "Add Calculator Menu",
         "Perform Calculator Addition",
-        "Perform Calculator Subtraction"
+        "Perform Calculator Subtraction",
+        "Perform Calculator Multiplication"
     ],
-    "completed_commits": 244,
+    "completed_commits": 245,
     "last_commit": "",
-    "project_progress": 290
+    "project_progress": 291
 }
