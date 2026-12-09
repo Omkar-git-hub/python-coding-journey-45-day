@@ -1,5 +1,5 @@
 {
-    "current_day": 67,
+    "current_day": 68,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -286,9 +286,10 @@
         "Create a Countdown",
         "Print Multiplication Tables",
         "Create a Number Guessing Game",
-        "Generate a Random OTP"
+        "Generate a Random OTP",
+        "Create a Simple Calculator"
     ],
     "completed_commits": 241,
     "last_commit": "",
-    "project_progress": 286
+    "project_progress": 287
 }
