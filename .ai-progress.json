@@ -294,9 +294,10 @@
         "Perform Calculator Multiplication",
         "Perform Calculator Division",
         "Handle Invalid Input",
-        "Add Exit Option"
+        "Add Exit Option",
+        "Display Calculator History"
     ],
-    "completed_commits": 247,
+    "completed_commits": 248,
     "last_commit": "",
-    "project_progress": 294
+    "project_progress": 295
 }
