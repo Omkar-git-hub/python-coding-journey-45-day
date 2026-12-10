@@ -1,5 +1,5 @@
 {
-    "current_day": 68,
+    "current_day": 69,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -291,9 +291,10 @@
         "Add Calculator Menu",
         "Perform Calculator Addition",
         "Perform Calculator Subtraction",
-        "Perform Calculator Multiplication"
+        "Perform Calculator Multiplication",
+        "Perform Calculator Division"
     ],
     "completed_commits": 245,
     "last_commit": "",
-    "project_progress": 291
+    "project_progress": 292
 }
