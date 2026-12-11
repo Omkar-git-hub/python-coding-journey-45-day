@@ -1,102 +1,111 @@
-def add_contact(contacts, name, phone, email):
-    """Add a new contact to the list."""
-    contact = {"name": name, "phone": phone, "email": email}
-    contacts.append(contact)
-    return contacts
+class Contact:
+    """
+    Represents a single contact with a name, phone number, and email address.
+    """
+    def __init__(self, name: str, phone: str, email: str):
+        self.name = name
+        self.phone = phone
+        self.email = email
+
+    def __repr__(self) -> str:
+        return f"Contact(name={self.name!r}, phone={self.phone!r}, email={self.email!r})"
+
+    def __eq__(self, other):
+        if not isinstance(other, Contact):
+            return NotImplemented
+        return (
+            self.name == other.name
+            and self.phone == other.phone
+            and self.email == other.email
+        )
 
 
-def display_contacts(contacts):
-    """Display all contacts."""
-    if not contacts:
-        print("No contacts found.")
-        return
-    for i, contact in enumerate(contacts, 1):
-        print(f"{i}. Name: {contact['name']}, Phone: {contact['phone']}, Email: {contact['email']}")
+class ContactList:
+    """
+    A simple in-memory contact list that supports adding, finding, and deleting contacts.
+    """
+    def __init__(self):
+        self._contacts: list[Contact] = []
 
+    def add_contact(self, name: str, phone: str, email: str) -> Contact:
+        """
+        Adds a new contact to the list.
 
-def find_contact(contacts, name):
-    """Find a contact by name."""
-    for i, contact in enumerate(contacts):
-        if contact["name"].lower() == name.lower():
-            return i
-    return -1
+        Parameters
+        ----------
+        name : str
+            The contact's name.
+        phone : str
+            The contact's phone number.
+        email : str
+            The contact's email address.
 
+        Returns
+        -------
+        Contact
+            The newly created contact instance.
+        """
+        contact = Contact(name, phone, email)
+        self._contacts.append(contact)
+        return contact
 
-def update_contact(contacts, index, name=None, phone=None, email=None):
-    """Update an existing contact at the given index."""
-    if index < 0 or index >= len(contacts):
-        print("Invalid contact index.")
-        return contacts
-    if name is not None:
-        contacts[index]["name"] = name
-    if phone is not None:
-        contacts[index]["phone"] = phone
-    if email is not None:
-        contacts[index]["email"] = email
-    return contacts
+    def find_contact(self, name: str) -> Contact | None:
+        """
+        Searches for a contact by name.
 
+        Parameters
+        ----------
+        name : str
+            The name to search for.
 
-def delete_contact(contacts, index):
-    """Delete a contact at the given index."""
-    if index < 0 or index >= len(contacts):
-        print("Invalid contact index.")
-        return contacts
-    contacts.pop(index)
-    return contacts
+        Returns
+        -------
+        Contact | None
+            The matching contact or None if not found.
+        """
+        for contact in self._contacts:
+            if contact.name == name:
+                return contact
+        return None
 
+    def delete_contact(self, name: str) -> Contact:
+        """
+        Deletes a contact by name.
 
-def main():
-    contacts = []
-    while True:
-        print("\n--- Contact List ---")
-        print("1. Add Contact")
-        print("2. Display Contacts")
-        print("3. Find Contact")
-        print("4. Update Contact")
-        print("5. Delete Contact")
-        print("6. Exit")
-        choice = input("Enter your choice: ")
+        Parameters
+        ----------
+        name : str
+            The name of the contact to delete.
 
-        if choice == "1":
-            name = input("Enter name: ")
-            phone = input("Enter phone: ")
-            email = input("Enter email: ")
-            add_contact(contacts, name, phone, email)
-            print("Contact added successfully.")
-        elif choice == "2":
-            display_contacts(contacts)
-        elif choice == "3":
-            name = input("Enter name to search: ")
-            index = find_contact(contacts, name)
-            if index != -1:
-                print(f"Contact found at index {index}: {contacts[index]}")
-            else:
-                print("Contact not found.")
-        elif choice == "4":
-            display_contacts(contacts)
-            index = int(input("Enter contact index to update: "))
-            name = input("Enter new name (press Enter to keep current): ")
-            phone = input("Enter new phone (press Enter to keep current): ")
-            email = input("Enter new email (press Enter to keep current): ")
-            update_contact(
-                contacts,
-                index,
-                name if name else None,
-                phone if phone else None,
-                email if email else None,
-            )
-            print("Contact updated successfully.")
-        elif choice == "5":
-            display_contacts(contacts)
-            index = int(input("Enter contact index to delete: "))
-            delete_contact(contacts, index)
-            print("Contact deleted successfully.")
-        elif choice == "6":
-            print("Goodbye!")
-            break
-        else:
-            print("Invalid choice. Please try again.")
+        Returns
+        -------
+        Contact
+            The deleted contact instance.
 
+        Raises
+        ------
+        ValueError
+            If no contact with the given name exists.
+        """
+        contact = self.find_contact(name)
+        if contact is None:
+            raise ValueError(f"Contact with name '{name}' not found.")
+        self._contacts.remove(contact)
+        return contact
 
-if __name__ == "__main__":
-    main()
+    def list_contacts(self) -> list[Contact]:
+        """
+        Returns a shallow copy of the contact list.
+
+        Returns
+        -------
+        list[Contact]
+            A list of all contacts.
+        """
+        return list(self._contacts)
+
+    def __len__(self) -> int:
+        return len(self._contacts)
+
+    def __iter__(self):
+        return iter(self._contacts)

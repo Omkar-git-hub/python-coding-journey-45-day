@@ -299,9 +299,10 @@
         "Create a Contact List",
         "Add a Contact",
         "Search a Contact",
-        "Update a Contact"
+        "Update a Contact",
+        "Delete a Contact"
     ],
-    "completed_commits": 251,
+    "completed_commits": 252,
     "last_commit": "",
-    "project_progress": 299
+    "project_progress": 300
 }
