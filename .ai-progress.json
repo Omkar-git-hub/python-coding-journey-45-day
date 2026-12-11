@@ -297,9 +297,10 @@
         "Add Exit Option",
         "Display Calculator History",
         "Create a Contact List",
-        "Add a Contact"
+        "Add a Contact",
+        "Search a Contact"
     ],
-    "completed_commits": 249,
+    "completed_commits": 250,
     "last_commit": "",
-    "project_progress": 297
+    "project_progress": 298
 }
