@@ -1,74 +1,102 @@
-"""
-Contact List Module
--------------------
+def add_contact(contacts, name, phone, email):
+    """Add a new contact to the list."""
+    contact = {"name": name, "phone": phone, "email": email}
+    contacts.append(contact)
+    return contacts
 
-This module provides a simple in‑memory contact list and utilities to work with it.
-It originally contained only a static list of contacts.  The new functionality
-adds a helper to search for contacts by name.
 
-The search is case‑insensitive and returns a list of matching contact dictionaries.
-If no contacts match, an empty list is returned.
+def display_contacts(contacts):
+    """Display all contacts."""
+    if not contacts:
+        print("No contacts found.")
+        return
+    for i, contact in enumerate(contacts, 1):
+        print(f"{i}. Name: {contact['name']}, Phone: {contact['phone']}, Email: {contact['email']}")
 
-Typical usage::
 
-    from contact_list import CONTACTS, search_contact
+def find_contact(contacts, name):
+    """Find a contact by name."""
+    for i, contact in enumerate(contacts):
+        if contact["name"].lower() == name.lower():
+            return i
+    return -1
 
-    matches = search_contact("alice")
-    if matches:
-        for contact in matches:
-            print(contact)
-    else:
-        print("No contact found.")
-"""
 
-# ---------------------------------------------------------------------------
-# Sample contact data
-# ---------------------------------------------------------------------------
-# The repository already contains a list of contacts used by other exercises.
-# If the list does not exist, we initialise it with a few example entries.
-# ---------------------------------------------------------------------------
+def update_contact(contacts, index, name=None, phone=None, email=None):
+    """Update an existing contact at the given index."""
+    if index < 0 or index >= len(contacts):
+        print("Invalid contact index.")
+        return contacts
+    if name is not None:
+        contacts[index]["name"] = name
+    if phone is not None:
+        contacts[index]["phone"] = phone
+    if email is not None:
+        contacts[index]["email"] = email
+    return contacts
 
-try:
-    CONTACTS  # type: ignore[name-defined]
-except NameError:
-    CONTACTS = [
-        {"name": "Alice Johnson", "phone": "555-0101", "email": "alice@example.com"},
-        {"name": "Bob Smith", "phone": "555-0202", "email": "bob@example.com"},
-        {"name": "Charlie Brown", "phone": "555-0303", "email": "charlie@example.com"},
-    ]
 
-def search_contact(name: str):
-    """
-    Search the global ``CONTACTS`` list for contacts whose ``name`` field matches
-    the supplied ``name`` argument.
+def delete_contact(contacts, index):
+    """Delete a contact at the given index."""
+    if index < 0 or index >= len(contacts):
+        print("Invalid contact index.")
+        return contacts
+    contacts.pop(index)
+    return contacts
 
-    The comparison is case‑insensitive and looks for *exact* name matches.
-    If you need partial matching, you can adapt the implementation accordingly.
 
-    Parameters
-    ----------
-    name: str
-        The name to search for.
+def main():
+    contacts = []
+    while True:
+        print("\n--- Contact List ---")
+        print("1. Add Contact")
+        print("2. Display Contacts")
+        print("3. Find Contact")
+        print("4. Update Contact")
+        print("5. Delete Contact")
+        print("6. Exit")
+        choice = input("Enter your choice: ")
 
-    Returns
-    -------
-    list[dict]
-        A list of contact dictionaries that match the search criteria.
-        The list is empty when no contact matches.
-    """
-    if not isinstance(name, str):
-        raise TypeError("name must be a string")
+        if choice == "1":
+            name = input("Enter name: ")
+            phone = input("Enter phone: ")
+            email = input("Enter email: ")
+            add_contact(contacts, name, phone, email)
+            print("Contact added successfully.")
+        elif choice == "2":
+            display_contacts(contacts)
+        elif choice == "3":
+            name = input("Enter name to search: ")
+            index = find_contact(contacts, name)
+            if index != -1:
+                print(f"Contact found at index {index}: {contacts[index]}")
+            else:
+                print("Contact not found.")
+        elif choice == "4":
+            display_contacts(contacts)
+            index = int(input("Enter contact index to update: "))
+            name = input("Enter new name (press Enter to keep current): ")
+            phone = input("Enter new phone (press Enter to keep current): ")
+            email = input("Enter new email (press Enter to keep current): ")
+            update_contact(
+                contacts,
+                index,
+                name if name else None,
+                phone if phone else None,
+                email if email else None,
+            )
+            print("Contact updated successfully.")
+        elif choice == "5":
+            display_contacts(contacts)
+            index = int(input("Enter contact index to delete: "))
+            delete_contact(contacts, index)
+            print("Contact deleted successfully.")
+        elif choice == "6":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please try again.")
 
-    # Normalise the search term for case‑insensitive comparison
-    target = name.strip().lower()
 
-    # Return all contacts whose name matches exactly (case‑insensitive)
-    matches = [
-        contact for contact in CONTACTS
-        if isinstance(contact, dict) and contact.get("name", "").strip().lower() == target
-    ]
-
-    return matches
-
-# Exported symbols for ``from contact_list import *``
-__all__ = ["CONTACTS", "search_contact"]
+if __name__ == "__main__":
+    main()

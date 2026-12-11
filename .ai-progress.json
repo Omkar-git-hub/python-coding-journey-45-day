@@ -298,9 +298,10 @@
         "Display Calculator History",
         "Create a Contact List",
         "Add a Contact",
-        "Search a Contact"
+        "Search a Contact",
+        "Update a Contact"
     ],
-    "completed_commits": 250,
+    "completed_commits": 251,
     "last_commit": "",
-    "project_progress": 298
+    "project_progress": 299
 }
