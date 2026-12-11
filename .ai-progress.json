@@ -296,9 +296,10 @@
         "Handle Invalid Input",
         "Add Exit Option",
         "Display Calculator History",
-        "Create a Contact List"
+        "Create a Contact List",
+        "Add a Contact"
     ],
-    "completed_commits": 248,
+    "completed_commits": 249,
     "last_commit": "",
-    "project_progress": 296
+    "project_progress": 297
 }
