@@ -301,9 +301,10 @@
         "Search a Contact",
         "Update a Contact",
         "Delete a Contact",
-        "Create a To-Do List"
+        "Create a To-Do List",
+        "Add a Task"
     ],
-    "completed_commits": 252,
+    "completed_commits": 253,
     "last_commit": "",
-    "project_progress": 301
+    "project_progress": 302
 }
