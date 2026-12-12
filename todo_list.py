@@ -1,108 +1,108 @@
+# todo_list.py
+"""
+A simple module to manage a to-do list.
+
+This module provides basic functionality to add, remove, and display tasks.
+The tasks are stored in a list in memory. The module is intentionally
+minimalistic and does not persist data to disk.
+
+Functions
+---------
+add_task(task: str) -> None
+    Add a new task to the list.
+
+remove_task(task: Union[str, int]) -> None
+    Remove a task from the list. If ``task`` is a string, the first
+    occurrence of that string is removed. If ``task`` is an integer,
+    it is treated as a 1‑based index into the list.
+
+display_tasks() -> None
+    Print all current tasks with their 1‑based index.
+
+clear_tasks() -> None
+    Remove all tasks from the list.
+"""
+
 from __future__ import annotations
 
-import os
-from typing import List
+from typing import Union, List
 
-# Import existing utility functions for file operations
-try:
-    from append_data_to_file import append_data_to_file
-except ImportError:
-    # Fallback implementation if the module is not found
-    def append_data_to_file(file_path: str, data: str) -> bool:
-        """Append data to a file, creating the file if it does not exist."""
-        try:
-            with open(file_path, "a", encoding="utf-8") as f:
-                f.write(data)
-            return True
-        except Exception:
-            return False
-
-try:
-    from read_data_from_file import read_data_from_file
-except ImportError:
-    # Fallback implementation if the module is not found
-    def read_data_from_file(file_path: str) -> str:
-        """Read the entire contents of a file and return as a string."""
-        with open(file_path, "r", encoding="utf-8") as f:
-            return f.read()
+# The in‑memory list that holds all tasks.
+tasks: List[str] = []
 
 
-def add_task(task: str, file_path: str = "todo.txt") -> bool:
+def add_task(task: str) -> None:
     """
-    Append a new task to the todo list file.
+    Add a new task to the list.
 
-    Args:
-        task: The task description to add.
-        file_path: Path to the todo file. Defaults to "todo.txt".
+    Parameters
+    ----------
+    task : str
+        The task description to add.
 
-    Returns:
-        True if the task was successfully written, False otherwise.
-
-    Raises:
-        TypeError: If ``task`` is not a string.
+    Returns
+    -------
+    None
     """
     if not isinstance(task, str):
         raise TypeError("Task must be a string")
-
-    # Ensure the task ends with a newline for proper separation
-    data = task.rstrip("\n") + "\n"
-    return append_data_to_file(file_path, data)
+    tasks.append(task)
 
 
-def get_tasks(file_path: str = "todo.txt") -> List[str]:
+def remove_task(task: Union[str, int]) -> None:
     """
-    Retrieve all tasks from the todo list file.
+    Remove a task from the list.
 
-    Args:
-        file_path: Path to the todo file. Defaults to "todo.txt".
+    Parameters
+    ----------
+    task : Union[str, int]
+        If a string, the first occurrence of that string is removed.
+        If an integer, it is treated as a 1‑based index into the list.
 
-    Returns:
-        A list of task strings. If the file does not exist, an empty list is returned.
+    Raises
+    ------
+    ValueError
+        If the task is not found or the index is out of range.
+    TypeError
+        If the argument is neither a string nor an integer.
     """
-    if not os.path.exists(file_path):
-        return []
+    if isinstance(task, str):
+        try:
+            tasks.remove(task)
+        except ValueError as exc:
+            raise ValueError(f"Task '{task}' not found") from exc
+    elif isinstance(task, int):
+        index = task - 1  # Convert to 0‑based index
+        if 0 <= index < len(tasks):
+            del tasks[index]
+        else:
+            raise ValueError(f"Index {task} is out of range")
+    else:
+        raise TypeError("Task must be a string or an integer index")
 
-    content = read_data_from_file(file_path)
-    # Split into lines and strip any surrounding whitespace
-    tasks = [line.strip() for line in content.splitlines() if line.strip()]
-    return tasks
 
-
-def remove_task(task: str, file_path: str = "todo.txt") -> bool:
+def display_tasks() -> None:
     """
-    Remove a specific task from the todo list file.
+    Print all current tasks with their 1‑based index.
 
-    Args:
-        task: The exact task description to remove.
-        file_path: Path to the todo file. Defaults to "todo.txt".
-
-    Returns:
-        True if the task was found and removed, False otherwise.
+    Returns
+    -------
+    None
     """
-    if not os.path.exists(file_path):
-        return False
+    if not tasks:
+        print("No tasks in the list.")
+        return
 
-    tasks = get_tasks(file_path)
-    try:
-        tasks.remove(task)
-    except ValueError:
-        return False
+    for idx, task in enumerate(tasks, start=1):
+        print(f"{idx}. {task}")
 
-    # Rewrite the file with the remaining tasks
-    try:
-        with open(file_path, "w", encoding="utf-8") as f:
-            for t in tasks:
-                f.write(t + "\n")
-        return True
-    except Exception:
-        return False
 
-# Example usage (can be removed or commented out in production)
-if __name__ == "__main__":
-    # Add a sample task
-    add_task("Review pull request")
-    # List current tasks
-    print("Current tasks:", get_tasks())
-    # Remove a task
-    remove_task("Review pull request")
-    print("Tasks after removal:", get_tasks())
+def clear_tasks() -> None:
+    """
+    Remove all tasks from the list.
+
+    Returns
+    -------
+    None
+    """
+    tasks.clear()

@@ -303,9 +303,10 @@
         "Delete a Contact",
         "Create a To-Do List",
         "Add a Task",
-        "Display All Tasks"
+        "Display All Tasks",
+        "Remove a Task"
     ],
-    "completed_commits": 254,
+    "completed_commits": 255,
     "last_commit": "",
-    "project_progress": 303
+    "project_progress": 304
 }
