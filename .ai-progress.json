@@ -1,5 +1,5 @@
 {
-    "current_day": 67,
+    "current_day": 70,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -286,9 +286,23 @@
         "Create a Countdown",
         "Print Multiplication Tables",
         "Create a Number Guessing Game",
-        "Generate a Random OTP"
+        "Generate a Random OTP",
+        "Create a Simple Calculator",
+        "Add Calculator Menu",
+        "Perform Calculator Addition",
+        "Perform Calculator Subtraction",
+        "Perform Calculator Multiplication",
+        "Perform Calculator Division",
+        "Handle Invalid Input",
+        "Add Exit Option",
+        "Display Calculator History",
+        "Create a Contact List",
+        "Add a Contact",
+        "Search a Contact",
+        "Update a Contact",
+        "Delete a Contact"
     ],
-    "completed_commits": 241,
+    "completed_commits": 252,
     "last_commit": "",
-    "project_progress": 286
+    "project_progress": 300
 }
