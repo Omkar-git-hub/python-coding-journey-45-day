@@ -1,49 +1,100 @@
-class TodoList:
-    def __init__(self):
-        self.tasks = []
+# todo_list.py
 
-    def add_task(self, task):
-        self.tasks.append({"task": task, "completed": False})
+"""
+A simple module to manage a todo list with tasks and their completion status.
+"""
 
-    def complete_task(self, index):
-        if 0 <= index < len(self.tasks):
-            self.tasks[index]["completed"] = True
-            return True
-        return False
-
-    def remove_task(self, index):
-        if 0 <= index < len(self.tasks):
-            self.tasks.pop(index)
-            return True
-        return False
-
-    def display_tasks(self):
-        if not self.tasks:
-            print("No tasks available.")
-            return
-        for i, task in enumerate(self.tasks):
-            status = "Completed" if task["completed"] else "Pending"
-            print(f"{i + 1}. {task['task']} [{status}]")
-
-    def count_pending_tasks(self):
-        return sum(1 for task in self.tasks if not task["completed"])
-
-    def count_completed_tasks(self):
-        return sum(1 for task in self.tasks if task["completed"])
-
-    def count_total_tasks(self):
-        return len(self.tasks)
+# Global list to store tasks. Each task is represented as a dictionary:
+# {
+#     "task": <task description>,
+#     "completed": <bool>
+# }
+tasks = []
 
 
+def add_task(task_description):
+    """
+    Add a new task to the todo list.
+
+    Parameters
+    ----------
+    task_description : str
+        The description of the task to add.
+
+    Returns
+    -------
+    None
+    """
+    tasks.append({"task": task_description, "completed": False})
+
+
+def remove_task(task_description):
+    """
+    Remove a task from the todo list by its description.
+
+    Parameters
+    ----------
+    task_description : str
+        The description of the task to remove.
+
+    Returns
+    -------
+    None
+    """
+    global tasks
+    tasks = [t for t in tasks if t["task"] != task_description]
+
+
+def mark_task_completed(task_description):
+    """
+    Mark a task as completed.
+
+    Parameters
+    ----------
+    task_description : str
+        The description of the task to mark as completed.
+
+    Returns
+    -------
+    None
+    """
+    for t in tasks:
+        if t["task"] == task_description:
+            t["completed"] = True
+            break
+
+
+def list_tasks():
+    """
+    Print all tasks with their completion status.
+
+    Returns
+    -------
+    None
+    """
+    for t in tasks:
+        status = "✓" if t["completed"] else "✗"
+        print(f"{status} {t['task']}")
+
+
+def count_completed_tasks():
+    """
+    Count the number of tasks that have been marked as completed.
+
+    Returns
+    -------
+    int
+        The number of completed tasks.
+    """
+    return sum(1 for t in tasks if t.get("completed"))
+
+
+# If this module is run directly, demonstrate basic functionality.
 if __name__ == "__main__":
-    todo = TodoList()
-    todo.add_task("Learn Python")
-    todo.add_task("Build a project")
-    todo.add_task("Write tests")
-    todo.complete_task(0)
-
-    print("All Tasks:")
-    todo.display_tasks()
-    print(f"\nTotal tasks: {todo.count_total_tasks()}")
-    print(f"Pending tasks: {todo.count_pending_tasks()}")
-    print(f"Completed tasks: {todo.count_completed_tasks()}")
+    add_task("Write unit tests")
+    add_task("Implement feature X")
+    add_task("Refactor code")
+    mark_task_completed("Write unit tests")
+    print("All tasks:")
+    list_tasks()
+    print(f"\nCompleted tasks count: {count_completed_tasks()}")
