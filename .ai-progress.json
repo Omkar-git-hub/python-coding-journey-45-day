@@ -305,9 +305,10 @@
         "Add a Task",
         "Display All Tasks",
         "Remove a Task",
-        "Mark Task as Completed"
+        "Mark Task as Completed",
+        "Update Task Name"
     ],
-    "completed_commits": 255,
+    "completed_commits": 256,
     "last_commit": "",
-    "project_progress": 305
+    "project_progress": 306
 }

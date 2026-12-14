@@ -1,111 +1,127 @@
-<code>
-# todo_list.py
-
 """
 A simple todo list manager.
 
-This module provides basic functionality to add, remove, list, and mark tasks as completed.
-Each task is represented as a dictionary with the following keys:
-- id: a unique integer identifier
-- description: a string describing the task
-- completed: a boolean indicating whether the task has been completed
+The todo list is stored as a list of dictionaries, each representing a task with
+the following keys:
+- "id": a unique integer identifier for the task
+- "name": the name/description of the task
+- "completed": a boolean indicating whether the task is completed
+
+Functions provided:
+- add_task(task_list, name): adds a new task with the given name.
+- remove_task(task_list, task_id): removes the task with the given id.
+- update_task_name(task_list, task_id, new_name): updates the name of the task.
+- mark_task_completed(task_list, task_id): marks the task as completed.
+- get_task(task_list, task_id): returns the task dictionary for the given id.
+- list_tasks(task_list): returns a copy of the task list.
 """
 
-# Global list to store tasks
-tasks = []
+from typing import List, Dict, Any
 
-def _generate_task_id() -> int:
-    """
-    Generate a unique task ID.
 
-    Returns:
-        int: A new unique task ID.
-    """
-    if not tasks:
+def _generate_next_id(task_list: List[Dict[str, Any]]) -> int:
+    """Generate the next unique task id based on the current list."""
+    if not task_list:
         return 1
-    return max(task["id"] for task in tasks) + 1
+    return max(task["id"] for task in task_list) + 1
 
-def add_task(description: str) -> int:
+
+def add_task(task_list: List[Dict[str, Any]], name: str) -> Dict[str, Any]:
     """
-    Add a new task to the todo list.
+    Add a new task to the list.
 
-    Args:
-        description (str): The description of the task.
+    Parameters:
+        task_list: The list that holds all tasks.
+        name: The name/description of the new task.
 
     Returns:
-        int: The ID of the newly added task.
+        The newly created task dictionary.
     """
-    task_id = _generate_task_id()
-    tasks.append({"id": task_id, "description": description, "completed": False})
-    return task_id
+    new_task = {"id": _generate_next_id(task_list), "name": name, "completed": False}
+    task_list.append(new_task)
+    return new_task
 
-def remove_task(task_id: int) -> bool:
+
+def remove_task(task_list: List[Dict[str, Any]], task_id: int) -> bool:
     """
-    Remove a task from the todo list by its ID.
+    Remove a task from the list by its id.
 
-    Args:
-        task_id (int): The ID of the task to remove.
+    Parameters:
+        task_list: The list that holds all tasks.
+        task_id: The unique identifier of the task to remove.
 
     Returns:
-        bool: True if the task was removed, False if not found.
+        True if a task was removed, False otherwise.
     """
-    global tasks
-    initial_len = len(tasks)
-    tasks = [t for t in tasks if t["id"] != task_id]
-    return len(tasks) < initial_len
+    for i, task in enumerate(task_list):
+        if task["id"] == task_id:
+            del task_list[i]
+            return True
+    return False
 
-def list_tasks() -> list:
+
+def update_task_name(task_list: List[Dict[str, Any]], task_id: int, new_name: str) -> bool:
     """
-    Retrieve the current list of tasks.
+    Update the name of an existing task.
 
-    Returns:
-        list: A list of task dictionaries.
-    """
-    return tasks
-
-def mark_task_completed(task_id: int) -> bool:
-    """
-    Mark a task as completed by its ID.
-
-    Args:
-        task_id (int): The ID of the task to mark as completed.
+    Parameters:
+        task_list: The list that holds all tasks.
+        task_id: The unique identifier of the task to update.
+        new_name: The new name/description for the task.
 
     Returns:
-        bool: True if the task was found and marked, False otherwise.
+        True if the task was found and updated, False otherwise.
     """
-    for task in tasks:
+    for task in task_list:
+        if task["id"] == task_id:
+            task["name"] = new_name
+            return True
+    return False
+
+
+def mark_task_completed(task_list: List[Dict[str, Any]], task_id: int) -> bool:
+    """
+    Mark a task as completed.
+
+    Parameters:
+        task_list: The list that holds all tasks.
+        task_id: The unique identifier of the task to mark as completed.
+
+    Returns:
+        True if the task was found and marked, False otherwise.
+    """
+    for task in task_list:
         if task["id"] == task_id:
             task["completed"] = True
             return True
     return False
 
-def get_task(task_id: int):
-    """
-    Retrieve a single task by its ID.
 
-    Args:
-        task_id (int): The ID of the task to retrieve.
+def get_task(task_list: List[Dict[str, Any]], task_id: int) -> Dict[str, Any]:
+    """
+    Retrieve a task by its id.
+
+    Parameters:
+        task_list: The list that holds all tasks.
+        task_id: The unique identifier of the task to retrieve.
 
     Returns:
-        dict or None: The task dictionary if found, otherwise None.
+        The task dictionary if found, otherwise an empty dictionary.
     """
-    for task in tasks:
+    for task in task_list:
         if task["id"] == task_id:
             return task
-    return None
+    return {}
 
-def clear_tasks() -> None:
-    """
-    Remove all tasks from the todo list.
-    """
-    global tasks
-    tasks = []
 
-# Example usage (uncomment to test manually)
-# if __name__ == "__main__":
-#     add_task("Write unit tests")
-#     add_task("Review pull request")
-#     print(list_tasks())
-#     mark_task_completed(1)
-#     print(list_tasks())
-</code>
+def list_tasks(task_list: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """
+    Return a shallow copy of the current task list.
+
+    Parameters:
+        task_list: The list that holds all tasks.
+
+    Returns:
+        A list of task dictionaries.
+    """
+    return task_list.copy()
