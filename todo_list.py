@@ -1,108 +1,111 @@
+<code>
 # todo_list.py
+
 """
-A simple module to manage a to-do list.
+A simple todo list manager.
 
-This module provides basic functionality to add, remove, and display tasks.
-The tasks are stored in a list in memory. The module is intentionally
-minimalistic and does not persist data to disk.
-
-Functions
----------
-add_task(task: str) -> None
-    Add a new task to the list.
-
-remove_task(task: Union[str, int]) -> None
-    Remove a task from the list. If ``task`` is a string, the first
-    occurrence of that string is removed. If ``task`` is an integer,
-    it is treated as a 1‑based index into the list.
-
-display_tasks() -> None
-    Print all current tasks with their 1‑based index.
-
-clear_tasks() -> None
-    Remove all tasks from the list.
+This module provides basic functionality to add, remove, list, and mark tasks as completed.
+Each task is represented as a dictionary with the following keys:
+- id: a unique integer identifier
+- description: a string describing the task
+- completed: a boolean indicating whether the task has been completed
 """
 
-from __future__ import annotations
+# Global list to store tasks
+tasks = []
 
-from typing import Union, List
-
-# The in‑memory list that holds all tasks.
-tasks: List[str] = []
-
-
-def add_task(task: str) -> None:
+def _generate_task_id() -> int:
     """
-    Add a new task to the list.
+    Generate a unique task ID.
 
-    Parameters
-    ----------
-    task : str
-        The task description to add.
-
-    Returns
-    -------
-    None
-    """
-    if not isinstance(task, str):
-        raise TypeError("Task must be a string")
-    tasks.append(task)
-
-
-def remove_task(task: Union[str, int]) -> None:
-    """
-    Remove a task from the list.
-
-    Parameters
-    ----------
-    task : Union[str, int]
-        If a string, the first occurrence of that string is removed.
-        If an integer, it is treated as a 1‑based index into the list.
-
-    Raises
-    ------
-    ValueError
-        If the task is not found or the index is out of range.
-    TypeError
-        If the argument is neither a string nor an integer.
-    """
-    if isinstance(task, str):
-        try:
-            tasks.remove(task)
-        except ValueError as exc:
-            raise ValueError(f"Task '{task}' not found") from exc
-    elif isinstance(task, int):
-        index = task - 1  # Convert to 0‑based index
-        if 0 <= index < len(tasks):
-            del tasks[index]
-        else:
-            raise ValueError(f"Index {task} is out of range")
-    else:
-        raise TypeError("Task must be a string or an integer index")
-
-
-def display_tasks() -> None:
-    """
-    Print all current tasks with their 1‑based index.
-
-    Returns
-    -------
-    None
+    Returns:
+        int: A new unique task ID.
     """
     if not tasks:
-        print("No tasks in the list.")
-        return
+        return 1
+    return max(task["id"] for task in tasks) + 1
 
-    for idx, task in enumerate(tasks, start=1):
-        print(f"{idx}. {task}")
+def add_task(description: str) -> int:
+    """
+    Add a new task to the todo list.
 
+    Args:
+        description (str): The description of the task.
+
+    Returns:
+        int: The ID of the newly added task.
+    """
+    task_id = _generate_task_id()
+    tasks.append({"id": task_id, "description": description, "completed": False})
+    return task_id
+
+def remove_task(task_id: int) -> bool:
+    """
+    Remove a task from the todo list by its ID.
+
+    Args:
+        task_id (int): The ID of the task to remove.
+
+    Returns:
+        bool: True if the task was removed, False if not found.
+    """
+    global tasks
+    initial_len = len(tasks)
+    tasks = [t for t in tasks if t["id"] != task_id]
+    return len(tasks) < initial_len
+
+def list_tasks() -> list:
+    """
+    Retrieve the current list of tasks.
+
+    Returns:
+        list: A list of task dictionaries.
+    """
+    return tasks
+
+def mark_task_completed(task_id: int) -> bool:
+    """
+    Mark a task as completed by its ID.
+
+    Args:
+        task_id (int): The ID of the task to mark as completed.
+
+    Returns:
+        bool: True if the task was found and marked, False otherwise.
+    """
+    for task in tasks:
+        if task["id"] == task_id:
+            task["completed"] = True
+            return True
+    return False
+
+def get_task(task_id: int):
+    """
+    Retrieve a single task by its ID.
+
+    Args:
+        task_id (int): The ID of the task to retrieve.
+
+    Returns:
+        dict or None: The task dictionary if found, otherwise None.
+    """
+    for task in tasks:
+        if task["id"] == task_id:
+            return task
+    return None
 
 def clear_tasks() -> None:
     """
-    Remove all tasks from the list.
-
-    Returns
-    -------
-    None
+    Remove all tasks from the todo list.
     """
-    tasks.clear()
+    global tasks
+    tasks = []
+
+# Example usage (uncomment to test manually)
+# if __name__ == "__main__":
+#     add_task("Write unit tests")
+#     add_task("Review pull request")
+#     print(list_tasks())
+#     mark_task_completed(1)
+#     print(list_tasks())
+</code>
