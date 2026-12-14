@@ -306,9 +306,10 @@
         "Display All Tasks",
         "Remove a Task",
         "Mark Task as Completed",
-        "Update Task Name"
+        "Update Task Name",
+        "Count Pending Tasks"
     ],
-    "completed_commits": 256,
+    "completed_commits": 257,
     "last_commit": "",
-    "project_progress": 306
+    "project_progress": 307
 }
