@@ -1,100 +1,84 @@
-# todo_list.py
+import os
 
-"""
-A simple module to manage a todo list with tasks and their completion status.
-"""
-
-# Global list to store tasks. Each task is represented as a dictionary:
-# {
-#     "task": <task description>,
-#     "completed": <bool>
-# }
-tasks = []
-
-
-def add_task(task_description):
+def add_task(task, file_path='todo_list.txt'):
     """
-    Add a new task to the todo list.
-
-    Parameters
-    ----------
-    task_description : str
-        The description of the task to add.
-
-    Returns
-    -------
-    None
+    Adds a new task to the todo list file.
+    The task is stored in the format: <task>::False
+    indicating that it is not completed.
     """
-    tasks.append({"task": task_description, "completed": False})
+    with open(file_path, 'a') as f:
+        f.write(f"{task}::False\n")
 
-
-def remove_task(task_description):
+def display_all_tasks(file_path='todo_list.txt'):
     """
-    Remove a task from the todo list by its description.
-
-    Parameters
-    ----------
-    task_description : str
-        The description of the task to remove.
-
-    Returns
-    -------
-    None
+    Returns a list of tuples representing all tasks.
+    Each tuple contains (task_description, completed_bool).
     """
-    global tasks
-    tasks = [t for t in tasks if t["task"] != task_description]
+    tasks = []
+    if not os.path.exists(file_path):
+        return tasks
+    with open(file_path, 'r') as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            if '::' in line:
+                description, status = line.rsplit('::', 1)
+                completed = status.strip().lower() == 'true'
+                tasks.append((description, completed))
+    return tasks
 
-
-def mark_task_completed(task_description):
+def mark_task_completed(task_index, file_path='todo_list.txt'):
     """
-    Mark a task as completed.
-
-    Parameters
-    ----------
-    task_description : str
-        The description of the task to mark as completed.
-
-    Returns
-    -------
-    None
+    Marks the task at the given zero‑based index as completed.
     """
-    for t in tasks:
-        if t["task"] == task_description:
-            t["completed"] = True
-            break
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"{file_path} does not exist")
+    with open(file_path, 'r') as f:
+        lines = f.readlines()
+    if task_index < 0 or task_index >= len(lines):
+        raise IndexError("Task index out of range")
+    line = lines[task_index].strip()
+    if '::' in line:
+        description, _ = line.rsplit('::', 1)
+        lines[task_index] = f"{description}::True\n"
+    else:
+        # If the line does not follow the expected format, treat it as a plain task
+        lines[task_index] = f"{line}::True\n"
+    with open(file_path, 'w') as f:
+        f.writelines(lines)
 
-
-def list_tasks():
+def clear_completed_tasks(file_path='todo_list.txt'):
     """
-    Print all tasks with their completion status.
+    Removes all tasks that are marked as completed from the todo list file.
 
-    Returns
-    -------
-    None
+    The todo list file stores each task on a separate line in the format:
+        <task_description>::<status>
+
+    where <status> is either 'True' (completed) or 'False' (pending).
+
+    If the file does not exist, the function does nothing.
     """
-    for t in tasks:
-        status = "✓" if t["completed"] else "✗"
-        print(f"{status} {t['task']}")
+    if not os.path.exists(file_path):
+        # Nothing to clear if the file does not exist
+        return
 
+    with open(file_path, 'r') as f:
+        lines = f.readlines()
 
-def count_completed_tasks():
-    """
-    Count the number of tasks that have been marked as completed.
+    # Keep only lines where the status is not True
+    remaining_lines = []
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if '::' in stripped:
+            _, status = stripped.rsplit('::', 1)
+            if status.strip().lower() == 'true':
+                # Skip completed tasks
+                continue
+        remaining_lines.append(line)
 
-    Returns
-    -------
-    int
-        The number of completed tasks.
-    """
-    return sum(1 for t in tasks if t.get("completed"))
-
-
-# If this module is run directly, demonstrate basic functionality.
-if __name__ == "__main__":
-    add_task("Write unit tests")
-    add_task("Implement feature X")
-    add_task("Refactor code")
-    mark_task_completed("Write unit tests")
-    print("All tasks:")
-    list_tasks()
-    print(f"\nCompleted tasks count: {count_completed_tasks()}")
+    # Overwrite the file with the filtered list
+    with open(file_path, 'w') as f:
+        f.writelines(remaining_lines)

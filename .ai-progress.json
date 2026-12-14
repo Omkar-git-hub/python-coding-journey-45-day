@@ -308,9 +308,10 @@
         "Mark Task as Completed",
         "Update Task Name",
         "Count Pending Tasks",
-        "Count Completed Tasks"
+        "Count Completed Tasks",
+        "Clear Completed Tasks"
     ],
-    "completed_commits": 258,
+    "completed_commits": 259,
     "last_commit": "",
-    "project_progress": 308
+    "project_progress": 309
 }
