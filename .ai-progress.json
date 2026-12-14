@@ -1,5 +1,5 @@
 {
-    "current_day": 70,
+    "current_day": 71,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -300,9 +300,13 @@
         "Add a Contact",
         "Search a Contact",
         "Update a Contact",
-        "Delete a Contact"
+        "Delete a Contact",
+        "Create a To-Do List",
+        "Add a Task",
+        "Display All Tasks",
+        "Remove a Task"
     ],
-    "completed_commits": 252,
+    "completed_commits": 255,
     "last_commit": "",
-    "project_progress": 300
+    "project_progress": 304
 }
