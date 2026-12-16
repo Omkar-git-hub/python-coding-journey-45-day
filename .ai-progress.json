@@ -311,9 +311,10 @@
         "Count Completed Tasks",
         "Clear Completed Tasks",
         "Create a JSON File",
-        "Write Data to JSON"
+        "Write Data to JSON",
+        "Read Data From JSON"
     ],
-    "completed_commits": 260,
+    "completed_commits": 261,
     "last_commit": "",
-    "project_progress": 311
+    "project_progress": 312
 }
