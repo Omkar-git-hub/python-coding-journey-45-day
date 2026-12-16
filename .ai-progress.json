@@ -1,5 +1,5 @@
 {
-    "current_day": 72,
+    "current_day": 73,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -309,9 +309,10 @@
         "Update Task Name",
         "Count Pending Tasks",
         "Count Completed Tasks",
-        "Clear Completed Tasks"
+        "Clear Completed Tasks",
+        "Create a JSON File"
     ],
     "completed_commits": 259,
     "last_commit": "",
-    "project_progress": 309
+    "project_progress": 310
 }
