@@ -310,9 +310,10 @@
         "Count Pending Tasks",
         "Count Completed Tasks",
         "Clear Completed Tasks",
-        "Create a JSON File"
+        "Create a JSON File",
+        "Write Data to JSON"
     ],
-    "completed_commits": 259,
+    "completed_commits": 260,
     "last_commit": "",
-    "project_progress": 310
+    "project_progress": 311
 }
