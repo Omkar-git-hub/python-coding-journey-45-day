@@ -1,108 +1,84 @@
-# todo_list.py
-"""
-A simple module to manage a to-do list.
+import os
 
-This module provides basic functionality to add, remove, and display tasks.
-The tasks are stored in a list in memory. The module is intentionally
-minimalistic and does not persist data to disk.
-
-Functions
----------
-add_task(task: str) -> None
-    Add a new task to the list.
-
-remove_task(task: Union[str, int]) -> None
-    Remove a task from the list. If ``task`` is a string, the first
-    occurrence of that string is removed. If ``task`` is an integer,
-    it is treated as a 1‑based index into the list.
-
-display_tasks() -> None
-    Print all current tasks with their 1‑based index.
-
-clear_tasks() -> None
-    Remove all tasks from the list.
-"""
-
-from __future__ import annotations
-
-from typing import Union, List
-
-# The in‑memory list that holds all tasks.
-tasks: List[str] = []
-
-
-def add_task(task: str) -> None:
+def add_task(task, file_path='todo_list.txt'):
     """
-    Add a new task to the list.
-
-    Parameters
-    ----------
-    task : str
-        The task description to add.
-
-    Returns
-    -------
-    None
+    Adds a new task to the todo list file.
+    The task is stored in the format: <task>::False
+    indicating that it is not completed.
     """
-    if not isinstance(task, str):
-        raise TypeError("Task must be a string")
-    tasks.append(task)
+    with open(file_path, 'a') as f:
+        f.write(f"{task}::False\n")
 
-
-def remove_task(task: Union[str, int]) -> None:
+def display_all_tasks(file_path='todo_list.txt'):
     """
-    Remove a task from the list.
-
-    Parameters
-    ----------
-    task : Union[str, int]
-        If a string, the first occurrence of that string is removed.
-        If an integer, it is treated as a 1‑based index into the list.
-
-    Raises
-    ------
-    ValueError
-        If the task is not found or the index is out of range.
-    TypeError
-        If the argument is neither a string nor an integer.
+    Returns a list of tuples representing all tasks.
+    Each tuple contains (task_description, completed_bool).
     """
-    if isinstance(task, str):
-        try:
-            tasks.remove(task)
-        except ValueError as exc:
-            raise ValueError(f"Task '{task}' not found") from exc
-    elif isinstance(task, int):
-        index = task - 1  # Convert to 0‑based index
-        if 0 <= index < len(tasks):
-            del tasks[index]
-        else:
-            raise ValueError(f"Index {task} is out of range")
+    tasks = []
+    if not os.path.exists(file_path):
+        return tasks
+    with open(file_path, 'r') as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            if '::' in line:
+                description, status = line.rsplit('::', 1)
+                completed = status.strip().lower() == 'true'
+                tasks.append((description, completed))
+    return tasks
+
+def mark_task_completed(task_index, file_path='todo_list.txt'):
+    """
+    Marks the task at the given zero‑based index as completed.
+    """
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"{file_path} does not exist")
+    with open(file_path, 'r') as f:
+        lines = f.readlines()
+    if task_index < 0 or task_index >= len(lines):
+        raise IndexError("Task index out of range")
+    line = lines[task_index].strip()
+    if '::' in line:
+        description, _ = line.rsplit('::', 1)
+        lines[task_index] = f"{description}::True\n"
     else:
-        raise TypeError("Task must be a string or an integer index")
+        # If the line does not follow the expected format, treat it as a plain task
+        lines[task_index] = f"{line}::True\n"
+    with open(file_path, 'w') as f:
+        f.writelines(lines)
 
-
-def display_tasks() -> None:
+def clear_completed_tasks(file_path='todo_list.txt'):
     """
-    Print all current tasks with their 1‑based index.
+    Removes all tasks that are marked as completed from the todo list file.
 
-    Returns
-    -------
-    None
+    The todo list file stores each task on a separate line in the format:
+        <task_description>::<status>
+
+    where <status> is either 'True' (completed) or 'False' (pending).
+
+    If the file does not exist, the function does nothing.
     """
-    if not tasks:
-        print("No tasks in the list.")
+    if not os.path.exists(file_path):
+        # Nothing to clear if the file does not exist
         return
 
-    for idx, task in enumerate(tasks, start=1):
-        print(f"{idx}. {task}")
+    with open(file_path, 'r') as f:
+        lines = f.readlines()
 
+    # Keep only lines where the status is not True
+    remaining_lines = []
+    for line in lines:
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if '::' in stripped:
+            _, status = stripped.rsplit('::', 1)
+            if status.strip().lower() == 'true':
+                # Skip completed tasks
+                continue
+        remaining_lines.append(line)
 
-def clear_tasks() -> None:
-    """
-    Remove all tasks from the list.
-
-    Returns
-    -------
-    None
-    """
-    tasks.clear()
+    # Overwrite the file with the filtered list
+    with open(file_path, 'w') as f:
+        f.writelines(remaining_lines)

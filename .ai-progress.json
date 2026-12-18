@@ -1,5 +1,5 @@
 {
-    "current_day": 71,
+    "current_day": 74,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -304,9 +304,23 @@
         "Create a To-Do List",
         "Add a Task",
         "Display All Tasks",
-        "Remove a Task"
+        "Remove a Task",
+        "Mark Task as Completed",
+        "Update Task Name",
+        "Count Pending Tasks",
+        "Count Completed Tasks",
+        "Clear Completed Tasks",
+        "Create a JSON File",
+        "Write Data to JSON",
+        "Read Data From JSON",
+        "Update JSON Data",
+        "Create a CSV File",
+        "Write Data to CSV",
+        "Read Data From CSV",
+        "Add a CSV Row",
+        "Count CSV Rows"
     ],
-    "completed_commits": 255,
+    "completed_commits": 266,
     "last_commit": "",
-    "project_progress": 304
+    "project_progress": 318
 }
