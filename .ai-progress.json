@@ -315,9 +315,10 @@
         "Read Data From JSON",
         "Update JSON Data",
         "Create a CSV File",
-        "Write Data to CSV"
+        "Write Data to CSV",
+        "Read Data From CSV"
     ],
-    "completed_commits": 263,
+    "completed_commits": 264,
     "last_commit": "",
-    "project_progress": 315
+    "project_progress": 316
 }
