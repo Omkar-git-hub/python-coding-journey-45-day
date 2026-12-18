@@ -1,5 +1,5 @@
 {
-    "current_day": 73,
+    "current_day": 74,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -313,9 +313,10 @@
         "Create a JSON File",
         "Write Data to JSON",
         "Read Data From JSON",
-        "Update JSON Data"
+        "Update JSON Data",
+        "Create a CSV File"
     ],
     "completed_commits": 262,
     "last_commit": "",
-    "project_progress": 313
+    "project_progress": 314
 }
