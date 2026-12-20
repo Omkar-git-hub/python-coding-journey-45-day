@@ -319,9 +319,10 @@
         "Read Data From CSV",
         "Add a CSV Row",
         "Count CSV Rows",
-        "Create a Folder"
+        "Create a Folder",
+        "List Folder Contents"
     ],
-    "completed_commits": 266,
+    "completed_commits": 267,
     "last_commit": "",
-    "project_progress": 319
+    "project_progress": 320
 }
