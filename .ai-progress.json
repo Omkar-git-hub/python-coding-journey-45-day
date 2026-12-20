@@ -320,9 +320,10 @@
         "Add a CSV Row",
         "Count CSV Rows",
         "Create a Folder",
-        "List Folder Contents"
+        "List Folder Contents",
+        "Rename a File"
     ],
-    "completed_commits": 267,
+    "completed_commits": 268,
     "last_commit": "",
-    "project_progress": 320
+    "project_progress": 321
 }
