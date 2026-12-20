@@ -1,5 +1,5 @@
 {
-    "current_day": 74,
+    "current_day": 75,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -318,9 +318,10 @@
         "Write Data to CSV",
         "Read Data From CSV",
         "Add a CSV Row",
-        "Count CSV Rows"
+        "Count CSV Rows",
+        "Create a Folder"
     ],
     "completed_commits": 266,
     "last_commit": "",
-    "project_progress": 318
+    "project_progress": 319
 }
