@@ -1,39 +1,17 @@
-class BasicClass:
+from abstract.abstract_class import AbstractClass
+
+class BasicClass(AbstractClass):
     """
-    A simple class to demonstrate basic class structure.
+    A concrete implementation of AbstractClass that stores a value and
+    returns it when `do_something` is called.
     """
 
-    def __init__(self, name: str, value: int):
-        """
-        Initialize the BasicClass with a name and a numeric value.
-
-        :param name: The name associated with the instance.
-        :param value: An integer value associated with the instance.
-        """
-        self.name = name
+    def __init__(self, value):
         self.value = value
 
-    def increment(self, amount: int = 1) -> None:
+    def do_something(self):
         """
-        Increment the stored value by a specified amount.
-
-        :param amount: The amount to increment the value by (default is 1).
+        Return the stored value. This satisfies the abstract method
+        requirement from AbstractClass.
         """
-        self.value += amount
-
-    def __repr__(self) -> str:
-        """
-        Official string representation of the object, useful for debugging.
-        Returns a string that could be used to recreate the object.
-
-        :return: A string representation of the BasicClass instance.
-        """
-        return f"{self.__class__.__name__}(name={self.name!r}, value={self.value!r})"
-
-    def __str__(self) -> str:
-        """
-        Informal string representation of the object, suitable for end users.
-
-        :return: A user-friendly string describing the instance.
-        """
-        return f"{self.name} has a value of {self.value}"
+        return self.value

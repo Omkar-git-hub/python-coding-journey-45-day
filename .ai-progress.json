@@ -323,9 +323,10 @@
         "List Folder Contents",
         "Rename a File",
         "Check File Extension",
-        "Copy a File"
+        "Copy a File",
+        "Move a File"
     ],
-    "completed_commits": 269,
+    "completed_commits": 270,
     "last_commit": "",
-    "project_progress": 323
+    "project_progress": 324
 }
