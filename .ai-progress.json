@@ -1,5 +1,5 @@
 {
-    "current_day": 75,
+    "current_day": 76,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -322,9 +322,10 @@
         "Create a Folder",
         "List Folder Contents",
         "Rename a File",
-        "Check File Extension"
+        "Check File Extension",
+        "Copy a File"
     ],
     "completed_commits": 269,
     "last_commit": "",
-    "project_progress": 322
+    "project_progress": 323
 }
