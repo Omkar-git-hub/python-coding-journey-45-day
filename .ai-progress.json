@@ -325,9 +325,10 @@
         "Check File Extension",
         "Copy a File",
         "Move a File",
-        "Find File Size"
+        "Find File Size",
+        "Read File Metadata"
     ],
-    "completed_commits": 271,
+    "completed_commits": 272,
     "last_commit": "",
-    "project_progress": 325
+    "project_progress": 326
 }
