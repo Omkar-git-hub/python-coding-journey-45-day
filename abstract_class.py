@@ -1,16 +1,4 @@
-class AbstractClass:
-    """
-    A simple class demonstrating an abstract method implementation.
-    The original design used the abc module to declare an abstract method,
-    but for the purposes of this repository we provide a concrete implementation
-    so that the class can be instantiated directly.
-    """
-
-    def get_name(self):
-        """
-        Return the name of the class.
-
-        Returns:
-            str: The name of the class.
-        """
-        return self.__class__.__name__
+*(This file has been moved to the new location `abstract/abstract_class.py` and is no longer needed in the root directory.)*
+```python
+# This file has been moved to abstract/abstract_class.py
+# No content here.
