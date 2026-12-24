@@ -330,9 +330,10 @@
         "Create Multiple Folders",
         "Create a Basic Calculator Class",
         "Add Calculator Methods",
-        "Create Calculator Objects"
+        "Create Calculator Objects",
+        "Display Calculator Results"
     ],
-    "completed_commits": 275,
+    "completed_commits": 276,
     "last_commit": "",
-    "project_progress": 330
+    "project_progress": 331
 }
