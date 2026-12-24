@@ -1,11 +1,13 @@
-class Student:
-    def __init__(self, name, grade):
+class Person:
+    def __init__(self, name, age):
         self.name = name
-        self.grade = grade
+        self.age = age
 
-    def introduce(self):
-        return f"I am {self.name}, a student in grade {self.grade}."
+    def greet(self):
+        return f"Hello, my name is {self.name} and I am {self.age} years old."
 
+person1 = Person("Alice", 30)
+person2 = Person("Bob", 25)
 
-student = Student("Bob", 10)
-print(student.introduce())
+print(person1.greet())
+print(person2.greet())
