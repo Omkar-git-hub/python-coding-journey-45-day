@@ -328,9 +328,10 @@
         "Find File Size",
         "Read File Metadata",
         "Create Multiple Folders",
-        "Create a Basic Calculator Class"
+        "Create a Basic Calculator Class",
+        "Add Calculator Methods"
     ],
-    "completed_commits": 273,
+    "completed_commits": 274,
     "last_commit": "",
-    "project_progress": 328
+    "project_progress": 329
 }

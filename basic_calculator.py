@@ -1,132 +1,99 @@
 """
-Basic Calculator Class
+basic_calculator.py
 
-This module provides a simple `BasicCalculator` class that supports the four
-fundamental arithmetic operations: addition, subtraction, multiplication,
-and division.  The class keeps track of the most recent result in the
-`last_result` attribute, which can be useful for chaining operations or
-debugging.
-
-The implementation is intentionally lightweight and does not depend on
-any external libraries, keeping it suitable for educational purposes
-and for use in the existing repository's test suite.
-
-Example
--------
->>> calc = BasicCalculator()
->>> calc.add(5, 3)
-8
->>> calc.subtract(10, 4)
-6
->>> calc.multiply(7, 6)
-42
->>> calc.divide(20, 5)
-4.0
->>> calc.last_result
-4.0
+A collection of basic arithmetic functions that can be used throughout the project.
+Each function includes simple input validation where appropriate.
 """
 
-from __future__ import annotations
-
-__all__ = ["BasicCalculator"]
-
-
-class BasicCalculator:
+def add(a, b):
     """
-    A minimal calculator that performs basic arithmetic operations.
+    Return the sum of a and b.
 
-    Attributes
-    ----------
-    last_result : float | int | None
-        The result of the most recent operation.  It is updated after each
-        method call.  It is `None` until an operation has been performed.
+    Parameters:
+        a (int|float): First addend.
+        b (int|float): Second addend.
+
+    Returns:
+        int|float: The result of a + b.
     """
+    return a + b
 
-    def __init__(self) -> None:
-        self.last_result: float | int | None = None
 
-    def add(self, a: float | int, b: float | int) -> float | int:
-        """
-        Return the sum of `a` and `b`.
+def subtract(a, b):
+    """
+    Return the difference of a and b.
 
-        Parameters
-        ----------
-        a : float | int
-            The first operand.
-        b : float | int
-            The second operand.
+    Parameters:
+        a (int|float): Minuend.
+        b (int|float): Subtrahend.
 
-        Returns
-        -------
-        float | int
-            The result of `a + b`.
-        """
-        self.last_result = a + b
-        return self.last_result
+    Returns:
+        int|float: The result of a - b.
+    """
+    return a - b
 
-    def subtract(self, a: float | int, b: float | int) -> float | int:
-        """
-        Return the difference of `a` and `b` (a - b).
 
-        Parameters
-        ----------
-        a : float | int
-            The minuend.
-        b : float | int
-            The subtrahend.
+def multiply(a, b):
+    """
+    Return the product of a and b.
 
-        Returns
-        -------
-        float | int
-            The result of `a - b`.
-        """
-        self.last_result = a - b
-        return self.last_result
+    Parameters:
+        a (int|float): First factor.
+        b (int|float): Second factor.
 
-    def multiply(self, a: float | int, b: float | int) -> float | int:
-        """
-        Return the product of `a` and `b`.
+    Returns:
+        int|float: The result of a * b.
+    """
+    return a * b
 
-        Parameters
-        ----------
-        a : float | int
-            The first factor.
-        b : float | int
-            The second factor.
 
-        Returns
-        -------
-        float | int
-            The result of `a * b`.
-        """
-        self.last_result = a * b
-        return self.last_result
+def divide(a, b):
+    """
+    Return the quotient of a divided by b.
 
-    def divide(self, a: float | int, b: float | int) -> float:
-        """
-        Return the quotient of `a` divided by `b`.
+    Parameters:
+        a (int|float): Dividend.
+        b (int|float): Divisor.
 
-        Parameters
-        ----------
-        a : float | int
-            The dividend.
-        b : float | int
-            The divisor.
+    Returns:
+        float: The result of a / b.
 
-        Returns
-        -------
-        float
-            The result of `a / b`.
+    Raises:
+        ValueError: If b is zero.
+    """
+    if b == 0:
+        raise ValueError("Division by zero is not allowed.")
+    return a / b
 
-        Raises
-        ------
-        ZeroDivisionError
-            If `b` is zero.
-        """
-        if b == 0:
-            raise ZeroDivisionError("Cannot divide by zero.")
-        self.last_result = a / b
-        return self.last_result
 
-    def __repr__(self) -> str:
-        return f"{self.__class__.__name__}(last_result={self.last_result!r})"
+def power(a, b):
+    """
+    Return a raised to the power of b.
+
+    Parameters:
+        a (int|float): Base.
+        b (int|float): Exponent.
+
+    Returns:
+        int|float: The result of a ** b.
+    """
+    return a ** b
+
+
+def modulo(a, b):
+    """
+    Return the remainder of a divided by b.
+
+    Parameters:
+        a (int|float): Dividend.
+        b (int|float): Divisor.
+
+    Returns:
+        int|float: The remainder of a % b.
+
+    Raises:
+        ValueError: If b is zero.
+    """
+    if b == 0:
+        raise ValueError("Modulo by zero is not allowed.")
+    return a % b
