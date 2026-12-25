@@ -335,9 +335,10 @@
         "Create an Employee Class",
         "Add Employee Details",
         "Update Employee Salary",
-        "Calculate Annual Salary"
+        "Calculate Annual Salary",
+        "Display Employee Information"
     ],
-    "completed_commits": 279,
+    "completed_commits": 280,
     "last_commit": "",
-    "project_progress": 335
+    "project_progress": 336
 }

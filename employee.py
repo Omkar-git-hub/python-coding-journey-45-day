@@ -1,19 +1,55 @@
 class Employee:
-    def __init__(self, name, position, salary):
+    """
+    Simple Employee class to store basic employee details.
+
+    Attributes
+    ----------
+    name : str
+        Full name of the employee.
+    age : int
+        Age of the employee.
+    department : str
+        Department where the employee works.
+    salary : float
+        Annual salary of the employee.
+    """
+
+    def __init__(self, name: str, age: int, department: str, salary: float):
         self.name = name
-        self.position = position
+        self.age = age
+        self.department = department
         self.salary = salary
 
-    def update_salary(self, new_salary):
-        if new_salary < 0:
-            raise ValueError("Salary cannot be negative")
-        self.salary = new_salary
+    def __repr__(self) -> str:
+        return (
+            f"Employee(name={self.name!r}, age={self.age}, "
+            f"department={self.department!r}, salary={self.salary})"
+        )
 
-    def get_annual_salary(self):
-        return self.salary * 12
+    def __str__(self) -> str:
+        """Return a nicely formatted string representation of the employee."""
+        return (
+            "Employee Information:\n"
+            f"Name: {self.name}\n"
+            f"Age: {self.age}\n"
+            f"Department: {self.department}\n"
+            f"Salary: ${self.salary:,.2f}"
+        )
 
-    def __str__(self):
-        return f"Employee(name='{self.name}', position='{self.position}', salary={self.salary})"
 
-    def __repr__(self):
-        return f"Employee(name='{self.name}', position='{self.position}', salary={self.salary})"
+def display_employee_info(employee: Employee) -> None:
+    """
+    Print the details of an Employee instance.
+
+    Parameters
+    ----------
+    employee : Employee
+        The employee whose information should be displayed.
+    """
+    print(str(employee))
+
+
+if __name__ == "__main__":
+    # Example usage
+    demo_employee = Employee(name="Alice Johnson", age=30, department="Engineering", salary=85000.0)
+    display_employee_info(demo_employee)
