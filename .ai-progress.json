@@ -1,5 +1,5 @@
 {
-    "current_day": 77,
+    "current_day": 78,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -331,9 +331,10 @@
         "Create a Basic Calculator Class",
         "Add Calculator Methods",
         "Create Calculator Objects",
-        "Display Calculator Results"
+        "Display Calculator Results",
+        "Create an Employee Class"
     ],
     "completed_commits": 276,
     "last_commit": "",
-    "project_progress": 331
+    "project_progress": 332
 }
