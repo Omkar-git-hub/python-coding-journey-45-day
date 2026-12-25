@@ -333,9 +333,10 @@
         "Create Calculator Objects",
         "Display Calculator Results",
         "Create an Employee Class",
-        "Add Employee Details"
+        "Add Employee Details",
+        "Update Employee Salary"
     ],
-    "completed_commits": 277,
+    "completed_commits": 278,
     "last_commit": "",
-    "project_progress": 333
+    "project_progress": 334
 }
