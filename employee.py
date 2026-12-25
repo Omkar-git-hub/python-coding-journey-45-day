@@ -1,84 +1,115 @@
+"""
+Employee module.
+
+Provides a simple `Employee` data class and utility functions to create
+and retrieve employee details. This module is intentionally lightweight
+and does not depend on any external packages.
+
+Typical usage:
+
+    >>> from employee import create_employee, get_employee_details
+    >>> emp = create_employee("Alice", 30, "Engineering", 85000.0)
+    >>> details = get_employee_details(emp)
+    >>> details["name"]
+    'Alice'
+"""
+
+from __future__ import annotations
+from dataclasses import dataclass, asdict
+from typing import Dict
+
+
+@dataclass
 class Employee:
     """
-    A simple Employee class to represent an employee in a company.
+    Represents an employee with basic personal and job related information.
 
     Attributes
     ----------
     name : str
-        The full name of the employee.
-    employee_id : int
-        Unique identifier for the employee.
+        Full name of the employee.
+    age : int
+        Age of the employee in years. Must be a non‑negative integer.
     department : str
-        The department where the employee works.
-    _salary : float
-        The monthly salary of the employee. Stored as a protected attribute.
-
-    Methods
-    -------
-    give_raise(percent: float) -> None
-        Increases the employee's salary by the given percentage.
-    annual_salary() -> float
-        Returns the annual salary based on the current monthly salary.
-    __str__() -> str
-        Returns a human-readable string representation of the employee.
-    __repr__() -> str
-        Returns an unambiguous string representation of the employee.
+        Department where the employee works.
+    salary : float
+        Annual salary in USD. Must be a non‑negative number.
     """
+    name: str
+    age: int
+    department: str
+    salary: float
 
-    def __init__(self, name: str, employee_id: int, department: str, salary: float):
-        self.name = name
-        self.employee_id = employee_id
-        self.department = department
-        self._salary = float(salary)
+    def __post_init__(self) -> None:
+        # Basic validation to keep the object in a consistent state.
+        if not isinstance(self.name, str) or not self.name:
+            raise ValueError("Employee name must be a non‑empty string.")
+        if not isinstance(self.age, int) or self.age < 0:
+            raise ValueError("Employee age must be a non‑negative integer.")
+        if not isinstance(self.department, str) or not self.department:
+            raise ValueError("Employee department must be a non‑empty string.")
+        if not isinstance(self.salary, (int, float)) or self.salary < 0:
+            raise ValueError("Employee salary must be a non‑negative number.")
 
-    @property
-    def salary(self) -> float:
-        """Get the current monthly salary."""
-        return self._salary
-
-    @salary.setter
-    def salary(self, value: float) -> None:
-        """Set a new monthly salary."""
-        if value < 0:
-            raise ValueError("Salary cannot be negative.")
-        self._salary = float(value)
-
-    def give_raise(self, percent: float) -> None:
+    def to_dict(self) -> Dict[str, object]:
         """
-        Increase the employee's salary by a given percentage.
+        Return a dictionary representation of the employee.
 
-        Parameters
-        ----------
-        percent : float
-            The percentage increase (e.g., 5 for 5%).
+        Returns
+        -------
+        dict
+            Keys correspond to the dataclass fields.
         """
-        if percent < 0:
-            raise ValueError("Raise percentage cannot be negative.")
-        self._salary *= (1 + percent / 100)
-
-    def annual_salary(self) -> float:
-        """Return the annual salary based on the current monthly salary."""
-        return self._salary * 12
+        return asdict(self)
 
     def __str__(self) -> str:
         return (
-            f"Employee(name={self.name!r}, "
-            f"id={self.employee_id}, "
-            f"department={self.department!r}, "
-            f"salary=${self._salary:,.2f}/month)"
+            f"Employee(name={self.name!r}, age={self.age}, "
+            f"department={self.department!r}, salary={self.salary:.2f})"
         )
 
-    def __repr__(self) -> str:
-        return (
-            f"Employee(name={self.name!r}, "
-            f"employee_id={self.employee_id}, "
-            f"department={self.department!r}, "
-            f"salary={self._salary!r})"
-        )
 
-# Example usage (uncomment to test manually)
-# if __name__ == "__main__":
-#     emp = Employee("Alice Smith", 101, "Engineering", 5000)
-#     print(emp)
-#     emp.give_raise(10)
-#     print(f"Annual salary: ${emp.annual_salary():,.2f}")
+def create_employee(name: str, age: int, department: str, salary: float) -> Employee:
+    """
+    Factory function to create an :class:`Employee` instance.
+
+    Parameters
+    ----------
+    name : str
+        Full name of the employee.
+    age : int
+        Age of the employee.
+    department : str
+        Department name.
+    salary : float
+        Annual salary.
+
+    Returns
+    -------
+    Employee
+        A new ``Employee`` object with the supplied data.
+    """
+    return Employee(name=name, age=age, department=department, salary=salary)
+
+
+def get_employee_details(employee: Employee) -> Dict[str, object]:
+    """
+    Retrieve a dictionary containing the employee's details.
+
+    This is a thin wrapper around :meth:`Employee.to_dict` and exists for
+    backward compatibility with earlier procedural code that expected a
+    function returning a plain ``dict``.
+
+    Parameters
+    ----------
+    employee : Employee
+        The employee instance whose details are required.
+
+    Returns
+    -------
+    dict
+        Mapping of attribute names to their values.
+    """
+    if not isinstance(employee, Employee):
+        raise TypeError("Expected an Employee instance.")
+    return employee.to_dict()
