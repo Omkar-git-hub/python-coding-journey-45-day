@@ -1,129 +1,93 @@
-"""
-shopping_cart.py
-
-A simple ShoppingCart implementation for managing items, quantities, and total price.
-"""
-
-from __future__ import annotations
-
-from dataclasses import dataclass, field
-from typing import Dict, List, Tuple
-
-
-@dataclass
-class CartItem:
-    """Represents a single item in the shopping cart."""
-    name: str
-    price: float
-    quantity: int = 1
-
-    def __post_init__(self) -> None:
-        if self.price < 0:
-            raise ValueError("Price cannot be negative.")
-        if self.quantity <= 0:
-            raise ValueError("Quantity must be a positive integer.")
-
-    @property
-    def total(self) -> float:
-        """Return total price for this item (price * quantity)."""
-        return self.price * self.quantity
-
-
 class ShoppingCart:
-    """
-    ShoppingCart provides basic cart operations:
-    - add_item(name, price, quantity=1)
-    - remove_item(name, quantity=None)
-    - get_total()
-    - list_items()
-    - clear()
-    """
+    """A simple shopping cart that allows adding, removing, and viewing items."""
 
-    def __init__(self) -> None:
-        # Store items keyed by product name for quick lookup.
-        self._items: Dict[str, CartItem] = {}
+    def __init__(self):
+        self.items = []
 
-    def add_item(self, name: str, price: float, quantity: int = 1) -> None:
-        """
-        Add an item to the cart or increase its quantity if it already exists.
+    def add_to_cart(self, product_name, quantity=1, price=0.0):
+        """Add a product to the cart.
 
         Args:
-            name: Unique identifier for the product.
-            price: Unit price of the product (must be non‑negative).
-            quantity: Number of units to add (must be positive).
-
-        Raises:
-            ValueError: If price is negative or quantity is not positive.
+            product_name: Name of the product to add.
+            quantity: Number of units to add (default 1).
+            price: Price per unit (default 0.0).
         """
+        if quantity <= 0:
+            raise ValueError("Quantity must be greater than zero.")
         if price < 0:
             raise ValueError("Price cannot be negative.")
-        if quantity <= 0:
-            raise ValueError("Quantity must be a positive integer.")
 
-        if name in self._items:
-            existing = self._items[name]
-            existing.quantity += quantity
-        else:
-            self._items[name] = CartItem(name=name, price=price, quantity=quantity)
+        product = {
+            "name": product_name,
+            "quantity": quantity,
+            "price": price,
+        }
 
-    def remove_item(self, name: str, quantity: int | None = None) -> None:
-        """
-        Remove an item completely or decrease its quantity.
+        # If the product already exists, increase its quantity
+        for item in self.items:
+            if item["name"] == product_name:
+                item["quantity"] += quantity
+                item["price"] = price
+                print(f"Updated '{product_name}' quantity to {item['quantity']}.")
+                return
+
+        self.items.append(product)
+        print(f"Added '{product_name}' (qty: {quantity}, price: {price:.2f}) to cart.")
+
+    def remove_from_cart(self, product_name):
+        """Remove a product from the cart by name.
 
         Args:
-            name: Name of the product to remove.
-            quantity: If provided, decrease the quantity by this amount.
-                      If the resulting quantity is <= 0, the item is removed.
-                      If None, the item is removed entirely.
-
-        Raises:
-            KeyError: If the item does not exist in the cart.
-            ValueError: If quantity is provided and is not positive.
+            product_name: Name of the product to remove.
         """
-        if name not in self._items:
-            raise KeyError(f"Item '{name}' not found in the cart.")
+        for i, item in enumerate(self.items):
+            if item["name"] == product_name:
+                removed = self.items.pop(i)
+                print(f"Removed '{removed['name']}' from cart.")
+                return
+        print(f"'{product_name}' not found in cart.")
 
-        if quantity is None:
-            del self._items[name]
+    def view_cart(self):
+        """Display all items currently in the cart."""
+        if not self.items:
+            print("Cart is empty.")
             return
+        print("\n--- Shopping Cart ---")
+        for item in self.items:
+            subtotal = item["quantity"] * item["price"]
+            print(f"  {item['name']}: {item['quantity']} x {item['price']:.2f} = {subtotal:.2f}")
+        print(f"  Total: {self.get_total():.2f}")
+        print("---------------------\n")
 
-        if quantity <= 0:
-            raise ValueError("Quantity to remove must be a positive integer.")
-
-        current = self._items[name]
-        if quantity >= current.quantity:
-            del self._items[name]
-        else:
-            current.quantity -= quantity
-
-    def get_total(self) -> float:
+    def get_total(self):
         """Calculate and return the total price of all items in the cart."""
-        return sum(item.total for item in self._items.values())
+        return sum(item["quantity"] * item["price"] for item in self.items)
 
-    def list_items(self) -> List[Tuple[str, float, int]]:
-        """
-        Return a list of items in the cart.
+    def get_item_count(self):
+        """Return the total number of individual items in the cart."""
+        return sum(item["quantity"] for item in self.items)
 
-        Each entry is a tuple: (name, price, quantity).
-        """
-        return [(item.name, item.price, item.quantity) for item in self._items.values()]
-
-    def clear(self) -> None:
+    def clear_cart(self):
         """Remove all items from the cart."""
-        self._items.clear()
+        self.items.clear()
+        print("Cart has been cleared.")
 
-    def __len__(self) -> int:
-        """Number of distinct product types in the cart."""
-        return len(self._items)
 
-    def __repr__(self) -> str:
-        items_repr = ", ".join(
-            f"{item.name} (price={item.price}, qty={item.quantity})"
-            for item in self._items.values()
-        )
-        return f"<ShoppingCart items=[{items_repr}] total={self.get_total():.2f}>"
+if __name__ == "__main__":
+    cart = ShoppingCart()
 
-    # Convenience methods for iteration
-    def __iter__(self):
-        """Iterate over CartItem objects."""
-        return iter(self._items.values())
+    cart.add_to_cart("Laptop", quantity=1, price=999.99)
+    cart.add_to_cart("Mouse", quantity=2, price=29.99)
+    cart.add_to_cart("Keyboard", quantity=1, price=79.99)
+    cart.add_to_cart("Mouse", quantity=1, price=29.99)
+
+    cart.view_cart()
+
+    cart.remove_from_cart("Keyboard")
+    cart.view_cart()
+
+    print(f"Total items: {cart.get_item_count()}")
+    print(f"Total price: {cart.get_total():.2f}")
+
+    cart.clear_cart()
+    cart.view_cart()
