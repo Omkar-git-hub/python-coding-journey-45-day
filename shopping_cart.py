@@ -1,88 +1,113 @@
-class ShoppingCart:
+"""
+shopping_cart.py
+
+Utility functions for handling a simple shopping cart.
+
+The cart is represented as an iterable of items where each item is a
+dictionary containing at least the keys:
+    - "price": numeric value representing the unit price of the item.
+    - "quantity": integer (or numeric) representing how many units of the
+      item are in the cart.
+
+The primary function provided by this module is ``calculate_cart_total`` which
+returns the total cost of all items in the cart.
+
+Example
+-------
+>>> cart = [
+...     {"name": "Apple", "price": 0.5, "quantity": 4},
+...     {"name": "Bread", "price": 2.0, "quantity": 1},
+... ]
+>>> calculate_cart_total(cart)
+4.0
+"""
+
+from __future__ import annotations
+
+from collections.abc import Iterable
+from numbers import Number
+from typing import Dict, List, Mapping, Union
+
+
+def _validate_item(item: Mapping[str, Union[Number, int]]) -> None:
     """
-    A simple shopping cart implementation that allows adding, removing, and
-    calculating the total price of products. Each product is expected to be a
-    dictionary containing at least a 'name' key and a 'price' key. Optionally
-    an 'id' key can be used to uniquely identify a product.
+    Validate a single cart item.
+
+    The function ensures that the required keys ``price`` and ``quantity`` are
+    present and that their values are numeric.  It raises ``ValueError`` with a
+    clear message if validation fails.
+
+    Parameters
+    ----------
+    item: Mapping[str, Union[Number, int]]
+        The cart item to validate.
+
+    Raises
+    ------
+    ValueError
+        If ``price`` or ``quantity`` is missing or not numeric.
     """
+    if "price" not in item:
+        raise ValueError("Cart item missing required key: 'price'")
+    if "quantity" not in item:
+        raise ValueError("Cart item missing required key: 'quantity'")
 
-    def __init__(self):
-        """
-        Initialize an empty cart.
-        """
-        self.cart = []
+    price = item["price"]
+    quantity = item["quantity"]
 
-    def add_product(self, product):
-        """
-        Add a product to the cart.
+    if not isinstance(price, Number):
+        raise ValueError(f"Item price must be numeric, got {type(price).__name__}")
+    if not isinstance(quantity, (int, float)):
+        raise ValueError(
+            f"Item quantity must be numeric (int or float), got {type(quantity).__name__}"
+        )
+    if quantity < 0:
+        raise ValueError("Item quantity cannot be negative")
+    if price < 0:
+        raise ValueError("Item price cannot be negative")
 
-        Parameters
-        ----------
-        product : dict
-            A dictionary representing the product. Must contain at least
-            'name' and 'price' keys. An optional 'id' key can be provided.
 
-        Raises
-        ------
-        ValueError
-            If the product does not contain the required keys.
-        """
-        if not isinstance(product, dict):
-            raise ValueError("Product must be a dictionary.")
-        if "name" not in product or "price" not in product:
-            raise ValueError("Product must have 'name' and 'price' keys.")
-        self.cart.append(product)
+def calculate_cart_total(cart: Iterable[Mapping[str, Union[Number, int]]]) -> float:
+    """
+    Calculate the total cost of all items in a shopping cart.
 
-    def remove_product(self, product):
-        """
-        Remove a product from the cart.
+    The function iterates over the provided ``cart`` iterable, validates each
+    item, and accumulates the product of ``price`` and ``quantity`` for each
+    item.  The result is returned as a ``float`` to preserve any fractional
+    cents.
 
-        Parameters
-        ----------
-        product : dict | str
-            If a dictionary, the product is removed by matching either its
-            'id' or 'name'. If a string, it is treated as a product name.
+    Parameters
+    ----------
+    cart: Iterable[Mapping[str, Union[Number, int]]]
+        An iterable (e.g., list, tuple, generator) of cart items.
 
-        Returns
-        -------
-        bool
-            True if a product was removed, False otherwise.
-        """
-        # Handle dictionary input
-        if isinstance(product, dict):
-            product_id = product.get("id")
-            product_name = product.get("name")
+    Returns
+    -------
+    float
+        The total cost of the cart.
 
-            for index, item in enumerate(self.cart):
-                if (
-                    (product_id is not None and item.get("id") == product_id)
-                    or (product_name is not None and item.get("name") == product_name)
-                ):
-                    del self.cart[index]
-                    return True
+    Raises
+    ------
+    ValueError
+        If any item in the cart is missing required keys or contains invalid
+        values.
+    TypeError
+        If ``cart`` is not iterable.
+    """
+    if not isinstance(cart, Iterable):
+        raise TypeError("cart must be an iterable of item mappings")
 
-        # Handle string input as product name
-        elif isinstance(product, str):
-            for index, item in enumerate(self.cart):
-                if item.get("name") == product:
-                    del self.cart[index]
-                    return True
+    total: float = 0.0
+    for idx, item in enumerate(cart):
+        if not isinstance(item, Mapping):
+            raise ValueError(
+                f"Cart item at index {idx} is not a mapping/dictionary: {item!r}"
+            )
+        _validate_item(item)
+        total += float(item["price"]) * float(item["quantity"])
 
-        return False
+    # Round to two decimal places to avoid floating‑point representation issues
+    return round(total, 2)
 
-    def get_total(self):
-        """
-        Calculate the total price of all products in the cart.
 
-        Returns
-        -------
-        float
-            Sum of the 'price' values of all products.
-        """
-        return sum(item["price"] for item in self.cart)
-
-    def __repr__(self):
-        """
-        Return a string representation of the cart for debugging purposes.
-        """
-        return f"ShoppingCart(cart={self.cart})"
+__all__: List[str] = ["calculate_cart_total"]
