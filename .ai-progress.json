@@ -1,5 +1,5 @@
 {
-    "current_day": 78,
+    "current_day": 79,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -336,9 +336,10 @@
         "Add Employee Details",
         "Update Employee Salary",
         "Calculate Annual Salary",
-        "Display Employee Information"
+        "Display Employee Information",
+        "Create a Shopping Cart"
     ],
     "completed_commits": 280,
     "last_commit": "",
-    "project_progress": 336
+    "project_progress": 337
 }
