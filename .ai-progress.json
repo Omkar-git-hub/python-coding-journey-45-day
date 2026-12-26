@@ -338,9 +338,10 @@
         "Calculate Annual Salary",
         "Display Employee Information",
         "Create a Shopping Cart",
-        "Add Product to Cart"
+        "Add Product to Cart",
+        "Remove Product From Cart"
     ],
-    "completed_commits": 281,
+    "completed_commits": 282,
     "last_commit": "",
-    "project_progress": 338
+    "project_progress": 339
 }

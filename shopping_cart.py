@@ -1,93 +1,88 @@
 class ShoppingCart:
-    """A simple shopping cart that allows adding, removing, and viewing items."""
+    """
+    A simple shopping cart implementation that allows adding, removing, and
+    calculating the total price of products. Each product is expected to be a
+    dictionary containing at least a 'name' key and a 'price' key. Optionally
+    an 'id' key can be used to uniquely identify a product.
+    """
 
     def __init__(self):
-        self.items = []
-
-    def add_to_cart(self, product_name, quantity=1, price=0.0):
-        """Add a product to the cart.
-
-        Args:
-            product_name: Name of the product to add.
-            quantity: Number of units to add (default 1).
-            price: Price per unit (default 0.0).
         """
-        if quantity <= 0:
-            raise ValueError("Quantity must be greater than zero.")
-        if price < 0:
-            raise ValueError("Price cannot be negative.")
-
-        product = {
-            "name": product_name,
-            "quantity": quantity,
-            "price": price,
-        }
-
-        # If the product already exists, increase its quantity
-        for item in self.items:
-            if item["name"] == product_name:
-                item["quantity"] += quantity
-                item["price"] = price
-                print(f"Updated '{product_name}' quantity to {item['quantity']}.")
-                return
-
-        self.items.append(product)
-        print(f"Added '{product_name}' (qty: {quantity}, price: {price:.2f}) to cart.")
-
-    def remove_from_cart(self, product_name):
-        """Remove a product from the cart by name.
-
-        Args:
-            product_name: Name of the product to remove.
+        Initialize an empty cart.
         """
-        for i, item in enumerate(self.items):
-            if item["name"] == product_name:
-                removed = self.items.pop(i)
-                print(f"Removed '{removed['name']}' from cart.")
-                return
-        print(f"'{product_name}' not found in cart.")
+        self.cart = []
 
-    def view_cart(self):
-        """Display all items currently in the cart."""
-        if not self.items:
-            print("Cart is empty.")
-            return
-        print("\n--- Shopping Cart ---")
-        for item in self.items:
-            subtotal = item["quantity"] * item["price"]
-            print(f"  {item['name']}: {item['quantity']} x {item['price']:.2f} = {subtotal:.2f}")
-        print(f"  Total: {self.get_total():.2f}")
-        print("---------------------\n")
+    def add_product(self, product):
+        """
+        Add a product to the cart.
+
+        Parameters
+        ----------
+        product : dict
+            A dictionary representing the product. Must contain at least
+            'name' and 'price' keys. An optional 'id' key can be provided.
+
+        Raises
+        ------
+        ValueError
+            If the product does not contain the required keys.
+        """
+        if not isinstance(product, dict):
+            raise ValueError("Product must be a dictionary.")
+        if "name" not in product or "price" not in product:
+            raise ValueError("Product must have 'name' and 'price' keys.")
+        self.cart.append(product)
+
+    def remove_product(self, product):
+        """
+        Remove a product from the cart.
+
+        Parameters
+        ----------
+        product : dict | str
+            If a dictionary, the product is removed by matching either its
+            'id' or 'name'. If a string, it is treated as a product name.
+
+        Returns
+        -------
+        bool
+            True if a product was removed, False otherwise.
+        """
+        # Handle dictionary input
+        if isinstance(product, dict):
+            product_id = product.get("id")
+            product_name = product.get("name")
+
+            for index, item in enumerate(self.cart):
+                if (
+                    (product_id is not None and item.get("id") == product_id)
+                    or (product_name is not None and item.get("name") == product_name)
+                ):
+                    del self.cart[index]
+                    return True
+
+        # Handle string input as product name
+        elif isinstance(product, str):
+            for index, item in enumerate(self.cart):
+                if item.get("name") == product:
+                    del self.cart[index]
+                    return True
+
+        return False
 
     def get_total(self):
-        """Calculate and return the total price of all items in the cart."""
-        return sum(item["quantity"] * item["price"] for item in self.items)
+        """
+        Calculate the total price of all products in the cart.
 
-    def get_item_count(self):
-        """Return the total number of individual items in the cart."""
-        return sum(item["quantity"] for item in self.items)
+        Returns
+        -------
+        float
+            Sum of the 'price' values of all products.
+        """
+        return sum(item["price"] for item in self.cart)
 
-    def clear_cart(self):
-        """Remove all items from the cart."""
-        self.items.clear()
-        print("Cart has been cleared.")
-
-
-if __name__ == "__main__":
-    cart = ShoppingCart()
-
-    cart.add_to_cart("Laptop", quantity=1, price=999.99)
-    cart.add_to_cart("Mouse", quantity=2, price=29.99)
-    cart.add_to_cart("Keyboard", quantity=1, price=79.99)
-    cart.add_to_cart("Mouse", quantity=1, price=29.99)
-
-    cart.view_cart()
-
-    cart.remove_from_cart("Keyboard")
-    cart.view_cart()
-
-    print(f"Total items: {cart.get_item_count()}")
-    print(f"Total price: {cart.get_total():.2f}")
-
-    cart.clear_cart()
-    cart.view_cart()
+    def __repr__(self):
+        """
+        Return a string representation of the cart for debugging purposes.
+        """
+        return f"ShoppingCart(cart={self.cart})"
