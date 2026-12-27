@@ -343,9 +343,10 @@
         "Calculate Cart Total",
         "Create a Library Class",
         "Add Books to Library",
-        "Search Books by Name"
+        "Search Books by Name",
+        "Borrow a Book"
     ],
-    "completed_commits": 285,
+    "completed_commits": 286,
     "last_commit": "",
-    "project_progress": 343
+    "project_progress": 344
 }
