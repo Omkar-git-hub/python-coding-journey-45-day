@@ -345,9 +345,10 @@
         "Add Books to Library",
         "Search Books by Name",
         "Borrow a Book",
-        "Return a Book"
+        "Return a Book",
+        "Display Available Books"
     ],
-    "completed_commits": 287,
+    "completed_commits": 288,
     "last_commit": "",
-    "project_progress": 345
+    "project_progress": 346
 }
