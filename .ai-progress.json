@@ -1,5 +1,5 @@
 {
-    "current_day": 79,
+    "current_day": 80,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -340,9 +340,10 @@
         "Create a Shopping Cart",
         "Add Product to Cart",
         "Remove Product From Cart",
-        "Calculate Cart Total"
+        "Calculate Cart Total",
+        "Create a Library Class"
     ],
     "completed_commits": 283,
     "last_commit": "",
-    "project_progress": 340
+    "project_progress": 341
 }
