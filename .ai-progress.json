@@ -344,9 +344,10 @@
         "Create a Library Class",
         "Add Books to Library",
         "Search Books by Name",
-        "Borrow a Book"
+        "Borrow a Book",
+        "Return a Book"
     ],
-    "completed_commits": 286,
+    "completed_commits": 287,
     "last_commit": "",
-    "project_progress": 344
+    "project_progress": 345
 }
