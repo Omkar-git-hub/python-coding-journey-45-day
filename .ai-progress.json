@@ -341,9 +341,10 @@
         "Add Product to Cart",
         "Remove Product From Cart",
         "Calculate Cart Total",
-        "Create a Library Class"
+        "Create a Library Class",
+        "Add Books to Library"
     ],
-    "completed_commits": 283,
+    "completed_commits": 284,
     "last_commit": "",
-    "project_progress": 341
+    "project_progress": 342
 }
