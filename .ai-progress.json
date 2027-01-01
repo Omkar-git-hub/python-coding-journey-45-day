@@ -1,5 +1,5 @@
 {
-    "current_day": 76,
+    "current_day": 80,
     "completed_tasks": [
         "Print Hello World",
         "Print Your Name",
@@ -327,9 +327,28 @@
         "Move a File",
         "Find File Size",
         "Read File Metadata",
-        "Create Multiple Folders"
+        "Create Multiple Folders",
+        "Create a Basic Calculator Class",
+        "Add Calculator Methods",
+        "Create Calculator Objects",
+        "Display Calculator Results",
+        "Create an Employee Class",
+        "Add Employee Details",
+        "Update Employee Salary",
+        "Calculate Annual Salary",
+        "Display Employee Information",
+        "Create a Shopping Cart",
+        "Add Product to Cart",
+        "Remove Product From Cart",
+        "Calculate Cart Total",
+        "Create a Library Class",
+        "Add Books to Library",
+        "Search Books by Name",
+        "Borrow a Book",
+        "Return a Book",
+        "Display Available Books"
     ],
-    "completed_commits": 273,
+    "completed_commits": 288,
     "last_commit": "",
-    "project_progress": 327
+    "project_progress": 346
 }
